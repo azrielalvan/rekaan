@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Detail Karya — Rekaan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  
+  body {
+    font-family: 'Space Grotesk', sans-serif;
+    background-color: var(--paper);
+    background-image: radial-gradient(circle at 1px 1px, rgba(35,31,27,0.05) 1px, transparent 0);
+    background-size: 22px 22px;
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 32px;
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+
+  .btn-back {
+    text-decoration: none;
+    color: var(--ink-soft);
+    font-weight: 700;
+    font-size: 15px;
+    transition: color 0.2s, transform 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-back:hover {
+    color: var(--pencil-red);
+    transform: translateX(-3px);
+  }
+
+  /* Detail Layout */
+  .detail-container {
+    max-width: 1100px;
+    margin: 40px auto 80px;
+    padding: 0 32px;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 40px;
+    align-items: start;
+  }
+
+  .visual-side {
+    background: var(--card-bg);
+    padding: 24px;
+    border-radius: var(--radius);
+    border: 2.5px solid var(--ink);
+    box-shadow: 6px 6px 0px var(--ink);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+  }
+
+  .visual-side::before {
+    content: '';
+    position: absolute;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-3deg);
+    width: 80px;
+    height: 24px;
+    background: rgba(232,184,74,0.6);
+    z-index: 10;
+  }
+
+  .visual-side img {
+    width: 100%;
+    max-height: 480px;
+    object-fit: contain;
+    border-radius: 2px;
+    border: 1px solid var(--line);
+  }
+
+  .info-side {
+    background: var(--card-bg);
+    padding: 40px;
+    border-radius: var(--radius);
+    border: 2.5px solid var(--ink);
+    box-shadow: 6px 6px 0px var(--ink);
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .header-info {
+    margin-bottom: 24px;
+    position: relative;
+  }
+
+  .tag-cat {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--pencil-red);
+    margin-bottom: 8px;
+  }
+
+  .title-product {
+    font-size: 2.4rem;
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+  }
+
+  .author-product {
+    font-size: 1.05rem;
+    color: var(--ink-soft);
+    font-weight: 500;
+  }
+
+  .rating-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.9rem;
+    color: var(--graphite);
+    margin-top: 12px;
+    font-weight: 500;
+  }
+  
+  .rating-badge .stars {
+    color: var(--highlight);
+    font-size: 1rem;
+  }
+
+  .price-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--paper-2);
+    border: 2px solid var(--ink);
+    padding: 16px 24px;
+    margin-bottom: 28px;
+    border-radius: var(--radius);
+    box-shadow: 3px 3px 0px var(--ink);
+  }
+
+  .price-label {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .price-badge {
+    background-color: var(--highlight);
+    color: var(--ink);
+    font-size: 1.5rem;
+    font-weight: 700;
+    padding: 4px 14px;
+    border: 2px solid var(--ink);
+    border-radius: var(--radius);
+    white-space: nowrap;
+    box-shadow: 2px 2px 0px var(--ink);
+  }
+
+  /* Description Box */
+  .desc-box {
+    margin-bottom: 28px;
+  }
+  .desc-box h4 {
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+  .desc-box p {
+    color: var(--ink-soft);
+    font-size: 0.98rem;
+    line-height: 1.65;
+  }
+
+  /* Interactive License Accordion */
+  .license-accordion {
+    margin-bottom: 32px;
+    border-top: 2px solid var(--line);
+    padding-top: 20px;
+  }
+  .accordion-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .accordion-item {
+    border: 2px solid var(--ink);
+    border-radius: var(--radius);
+    margin-bottom: 10px;
+    background: var(--card-bg);
+    overflow: hidden;
+  }
+  .accordion-header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 18px;
+    background: none;
+    border: none;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+  .accordion-header:hover {
+    background-color: var(--paper-2);
+  }
+  .accordion-header.active {
+    background-color: var(--paper-2);
+    border-bottom: 2px solid var(--ink);
+  }
+  .accordion-header .chevron {
+    transition: transform 0.25s ease;
+  }
+  .accordion-header.active .chevron {
+    transform: rotate(180deg);
+  }
+  .accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.25s ease-out, padding 0.25s ease;
+    padding: 0 18px;
+    background: var(--card-bg);
+  }
+  .accordion-content.show {
+    max-height: 120px;
+    padding: 14px 18px;
+  }
+  .accordion-content p {
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+
+  /* Action Buttons */
+  .btn-buy {
+    background: var(--ink);
+    color: var(--paper);
+    text-align: center;
+    padding: 16px;
+    border-radius: var(--radius);
+    border: 2px solid var(--ink);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.1rem;
+    transition: background-color 0.2s, transform 0.15s, box-shadow 0.15s;
+    box-shadow: 4px 4px 0px rgba(35,31,27,0.15);
+    display: block;
+    cursor: pointer;
+  }
+  .btn-buy:hover {
+    background: var(--pencil-red);
+    border-color: var(--pencil-red);
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px var(--ink);
+  }
+
+  /* Responsive styling */
+  @media (max-width: 900px) {
+    .detail-container {
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+  }
+  @media (max-width: 500px) {
+    .detail-container {
+      padding: 0 20px;
+    }
+    .info-side {
+      padding: 24px;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <header>
+    <nav class="nav">
+      <div class="logo"><span class="dot"></span><a href="index.html" style="text-decoration: none; color: inherit;">Rekaan</a></div>
+      <div style="display:flex; gap:20px; align-items:center;">
+        <a href="index.html" class="btn-back">← Kembali</a>
+        <div class="nav-auth-container"></div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="detail-container" id="detail-wrapper">
+    <div class="visual-side">
+      <img id="p-img" src="" alt="Visual Karya">
+    </div>
+
+    <div class="info-side">
+      <div class="header-info">
+        <span class="tag-cat" id="p-tag">Kategori</span>
+        <h1 class="title-product" id="p-title">Judul Karya</h1>
+        <p class="author-product" id="p-author">oleh Nama Kreator</p>
+        <div class="rating-badge">
+          <span class="stars">★★★★★</span>
+          <span>4.9/5 (Pilihan Kurator)</span>
+        </div>
+      </div>
+
+      <div class="price-wrapper">
+        <span class="price-label">Harga Lisensi</span>
+        <div class="price-badge" id="p-price">Rp0</div>
+      </div>
+
+      <!-- Pilihan Lisensi (Dinamis) -->
+      <div id="license-selection-container" style="display:none; margin-bottom: 24px;">
+        <h4 style="margin-bottom: 12px; font-size: 1rem; font-weight: 700;">Pilih Lisensi Penggunaan:</h4>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <label style="display:flex; justify-content:space-between; align-items:center; border:2px solid var(--ink); padding:12px 18px; border-radius:var(--radius); background:var(--card-bg); cursor:pointer; font-weight:700; box-shadow: 2px 2px 0 var(--ink); transition: all 0.2s;" id="license-personal-label">
+            <span style="display:flex; align-items:center; gap:8px;">
+              <input type="radio" name="license-type" value="personal" checked onchange="window.updateLicenseSelection()" style="accent-color:var(--pencil-red); width:18px; height:18px;">
+              📄 Lisensi Personal
+            </span>
+            <span id="price-personal-select">Rp0</span>
+          </label>
+          
+          <label style="display:flex; justify-content:space-between; align-items:center; border:2px solid var(--line); padding:12px 18px; border-radius:var(--radius); background:var(--card-bg); cursor:pointer; font-weight:700; transition: all 0.2s;" id="license-commercial-label">
+            <span style="display:flex; align-items:center; gap:8px;">
+              <input type="radio" name="license-type" value="commercial" onchange="window.updateLicenseSelection()" style="accent-color:var(--pencil-red); width:18px; height:18px;">
+              💼 Lisensi Komersial
+            </span>
+            <span id="price-commercial-select">Rp0</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="desc-box">
+        <h4>Deskripsi Karya</h4>
+        <p id="p-desc">Memuat deskripsi karya...</p>
+        
+        <!-- Tags Display -->
+        <div id="tags-container" style="margin-top: 20px; display: none;">
+          <span style="font-size:0.8rem; font-weight:700; color:var(--graphite); text-transform:uppercase; letter-spacing:0.05em; display:block; margin-bottom:8px;">Tags / Kata Kunci:</span>
+          <div id="tags-list" style="display:flex; gap:8px; flex-wrap:wrap;">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <div class="license-accordion">
+        <div class="accordion-title">Rincian Lisensi Karya</div>
+        <div class="accordion-item">
+          <button class="accordion-header active">
+            <span>📄 Lisensi Personal (Termasuk)</span>
+            <svg class="chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="accordion-content show" style="max-height: 120px; padding: 14px 18px;">
+            <p>Bisa digunakan untuk proyek pribadi, portofolio non-komersial, dan satu akun media sosial personal. Tidak untuk dijual kembali.</p>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-header">
+            <span>💼 Lisensi Komersial (Opsional)</span>
+            <svg class="chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="accordion-content">
+            <p>Gunakan untuk kebutuhan branding klien, iklan berbayar, kemasan produk, dan proyek komersial komprehensif. Hak kepemilikan file mentah terlindungi.</p>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:12px; margin-top:20px;">
+        <a href="#" class="btn-buy" style="flex:1; margin-top:0; text-align:center;">Beli Lisensi Karya</a>
+        <button id="btn-wishlist" class="btn-action" style="padding:0; width:52px; font-size:1.4rem; height: 52px; background:var(--paper-1); border:2.5px solid var(--ink); border-radius:var(--radius); box-shadow:4px 4px 0 var(--ink); cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all 0.1s;" onmousedown="this.style.transform='translate(2px, 2px)'; this.style.boxShadow='2px 2px 0 var(--ink)'" onmouseup="this.style.transform='translate(0, 0)'; this.style.boxShadow='4px 4px 0 var(--ink)'">🤍</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/main.js?v=2"></script>
+  <script>
+    // Setup Accordion Logic
+    document.addEventListener('DOMContentLoaded', () => {
+      const accordionHeaders = document.querySelectorAll('.accordion-header');
+      accordionHeaders.forEach(header => {
+        header.addEventListener('click', () => {
+          const content = header.nextElementSibling;
+          const isActive = header.classList.contains('active');
+          
+          // Reset other accordions
+          accordionHeaders.forEach(h => {
+            h.classList.remove('active');
+            h.nextElementSibling.classList.remove('show');
+            h.nextElementSibling.style.maxHeight = null;
+            h.nextElementSibling.style.padding = "0 18px";
+          });
+
+          if (!isActive) {
+            header.classList.add('active');
+            content.classList.add('show');
+            content.style.maxHeight = content.scrollHeight + "px";
+            content.style.padding = "14px 18px";
+          }
+        });
+      });
+    });
+
+    let currentProduct = null;
+    let userAktif = null;
+
+    function formatPrice(price) {
+      if (typeof price === 'string') return price;
+      return price.toLocaleString('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).replace('IDR', 'Rp');
+    }
+
+    window.updateLicenseSelection = function() {
+      if (!currentProduct) return;
+      const selectedRadio = document.querySelector('input[name="license-type"]:checked');
+      const licenseType = selectedRadio ? selectedRadio.value : 'personal';
+      
+      const personalLabel = document.getElementById('license-personal-label');
+      const commercialLabel = document.getElementById('license-commercial-label');
+      const priceText = document.getElementById('p-price');
+      const btnBuy = document.querySelector('.btn-buy');
+      
+      const isOwnProduct = userAktif && userAktif === currentProduct.author;
+      
+      if (licenseType === 'personal') {
+        personalLabel.style.borderColor = 'var(--ink)';
+        personalLabel.style.boxShadow = '3px 3px 0 var(--ink)';
+        commercialLabel.style.borderColor = 'var(--line)';
+        commercialLabel.style.boxShadow = 'none';
+        
+        priceText.innerText = formatPrice(currentProduct.price);
+        
+        if (!isOwnProduct) {
+          btnBuy.setAttribute('href', `checkout.html?id=${currentProduct.id}&license=personal`);
+        }
+      } else {
+        commercialLabel.style.borderColor = 'var(--ink)';
+        commercialLabel.style.boxShadow = '3px 3px 0 var(--ink)';
+        personalLabel.style.borderColor = 'var(--line)';
+        personalLabel.style.boxShadow = 'none';
+        
+        priceText.innerText = formatPrice(currentProduct.priceCommercial);
+        
+        if (!isOwnProduct) {
+          btnBuy.setAttribute('href', `checkout.html?id=${currentProduct.id}&license=commercial`);
+        }
+      }
+    };
+
+    function muatDetailKarya() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const produkId = urlParams.get('id');
+      const wrapper = document.getElementById('detail-wrapper');
+
+      if (!produkId) {
+        tampilkanPesanError();
+        return;
+      }
+
+      const produk = window.RekaanDB.getById(produkId);
+      currentProduct = produk;
+      userAktif = window.RekaanAuth.getUser();
+
+      if (produk) {
+        document.getElementById('p-title').innerText = produk.title;
+        document.getElementById('p-author').innerText = "oleh " + produk.author;
+        document.getElementById('p-price').innerText = formatPrice(produk.price);
+        document.getElementById('p-tag').innerText = produk.category;
+        document.getElementById('p-desc').innerText = produk.desc || "Lisensi standar berlaku untuk penggunaan personal dan komersial terbatas.";
+        document.getElementById('p-img').src = produk.img;
+        document.getElementById('p-img').alt = produk.title;
+        document.title = `${produk.title} — Rekaan`;
+
+        // Render License Selection (if has commercial price)
+        if (produk.priceCommercial && produk.priceCommercial > 0) {
+          document.getElementById('license-selection-container').style.display = 'block';
+          document.getElementById('price-personal-select').innerText = formatPrice(produk.price);
+          document.getElementById('price-commercial-select').innerText = formatPrice(produk.priceCommercial);
+          window.updateLicenseSelection();
+        } else {
+          document.getElementById('license-selection-container').style.display = 'none';
+        }
+
+        // Render Tags
+        if (produk.tags && produk.tags.trim() !== '') {
+          const tagsContainer = document.getElementById('tags-container');
+          const tagsList = document.getElementById('tags-list');
+          tagsList.innerHTML = '';
+          
+          const tags = produk.tags.split(',').map(t => t.trim()).filter(t => t !== '');
+          if (tags.length > 0) {
+            tagsContainer.style.display = 'block';
+            tags.forEach(tag => {
+              const span = document.createElement('span');
+              span.style.cssText = 'background:var(--paper-2); color:var(--ink); padding:4px 10px; border-radius:4px; font-size:0.85rem; font-weight:600; border:1px solid var(--line); text-transform:lowercase;';
+              span.innerText = tag;
+              tagsList.appendChild(span);
+            });
+          } else {
+            tagsContainer.style.display = 'none';
+          }
+        } else {
+          document.getElementById('tags-container').style.display = 'none';
+        }
+
+        // Logika tombol Beli / Edit
+        const btnBuy = document.querySelector('.btn-buy');
+
+        if (userAktif && userAktif === produk.author) {
+          btnBuy.innerText = "Edit Karyamu di Dashboard";
+          btnBuy.style.backgroundColor = "var(--graphite)";
+          btnBuy.style.borderColor = "var(--ink)";
+          btnBuy.style.color = "var(--card-bg)";
+          btnBuy.setAttribute('href', `dashboard.html?edit=${produkId}`);
+        } else {
+          btnBuy.innerText = "Beli Lisensi Karya";
+          btnBuy.setAttribute('href', `checkout.html?id=${produkId}&license=personal`);
+        }
+
+        // Wishlist button logic
+        const btnWish = document.getElementById('btn-wishlist');
+        if (btnWish) {
+          const updateWishBtn = () => {
+            const hasWish = window.RekaanWishlist.has(produk.id);
+            btnWish.innerHTML = hasWish ? '❤️' : '🤍';
+            btnWish.title = hasWish ? 'Hapus dari Wishlist' : 'Tambah ke Wishlist';
+          };
+          updateWishBtn();
+          btnWish.onclick = async (e) => {
+            e.preventDefault();
+            const added = await window.RekaanWishlist.toggle(produk.id);
+            updateWishBtn();
+            if (added) {
+              window.RekaanToast.show('Berhasil ditambahkan ke wishlist!', 'success');
+            } else {
+              window.RekaanToast.show('Dihapus dari wishlist.', 'info');
+            }
+          };
+        }
+      } else {
+        tampilkanPesanError();
+      }
+    }
+
+    function tampilkanPesanError() {
+      const wrapper = document.getElementById('detail-wrapper');
+      wrapper.innerHTML = `
+        <div style="grid-column: span 2; text-align: center; padding: 100px 0; background: var(--card-bg); border: 2.5px solid var(--ink); border-radius: var(--radius); box-shadow: 6px 6px 0px var(--ink); transform: rotate(-0.5deg);">
+          <span style="font-size: 4rem;">🧩</span>
+          <h2 style="margin-top:20px; font-weight:700; font-size: 1.8rem;">Karya Tidak Ditemukan</h2>
+          <p style="color: var(--graphite); margin-top: 8px;">Karya mungkin telah dihapus oleh pembuatnya atau tautan tidak valid.</p>
+          <a href="index.html" style="display:inline-block; margin-top:24px; background:var(--ink); color:var(--paper); padding:12px 28px; border: 2px solid var(--ink); font-weight:700; border-radius:var(--radius); text-decoration:none; box-shadow: 3px 3px 0px rgba(0,0,0,0.1); transition: transform 0.15s, box-shadow 0.15s;" onmouseover="this.style.transform='translate(-1px,-1px)'; this.style.boxShadow='4px 4px 0px var(--ink)'" onmouseout="this.style.transform='none'; this.style.boxShadow='3px 3px 0px rgba(0,0,0,0.1)'">Kembali ke Beranda</a>
+        </div>
+      `;
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      await window.RekaanDB.init();
+      muatDetailKarya();
+    });
+  </script>
+</body>
+</html>

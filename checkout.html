@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout — Rekaan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  body {
+    font-family: 'Space Grotesk', sans-serif;
+    background-color: var(--paper);
+    background-image: radial-gradient(circle at 1px 1px, rgba(35,31,27,0.05) 1px, transparent 0);
+    background-size: 22px 22px;
+    color: var(--ink);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+  
+  .nav {
+    padding: 24px 40px;
+    max-width: 1100px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  .nav a {
+    text-decoration: none;
+    color: var(--ink-soft);
+    font-weight: 700;
+    transition: color 0.2s, transform 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .nav a:hover {
+    color: var(--pencil-red);
+    transform: translateX(-3px);
+  }
+
+  .checkout-container {
+    background: var(--card-bg);
+    width: 100%;
+    max-width: 900px;
+    margin: 20px auto 60px;
+    border-radius: var(--radius);
+    border: 2.5px solid var(--ink);
+    box-shadow: 8px 8px 0px var(--ink);
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    overflow: hidden;
+    animation: fadeIn 0.4s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from { transform: translateY(15px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  /* Sisi Kiri: Detail Order (Struk Kertas Premium) */
+  .order-side {
+    padding: 44px;
+    border-right: 2.5px solid var(--ink);
+    background-image: linear-gradient(rgba(35,31,27,0.01) 1px, transparent 1px);
+    background-size: 100% 24px;
+  }
+  .order-side h2 {
+    font-size: 1.6rem;
+    margin-bottom: 28px;
+    font-weight: 700;
+    position: relative;
+    display: inline-block;
+  }
+  .order-side h2::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 4px;
+    background: var(--highlight);
+    bottom: -4px;
+    left: 0;
+    border-radius: 2px;
+  }
+
+  .item-preview {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    padding-bottom: 28px;
+    border-bottom: 2px dashed var(--line);
+    margin-bottom: 28px;
+  }
+  .item-preview img {
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: var(--radius);
+    border: 2px solid var(--ink);
+    background: var(--paper-2);
+    box-shadow: 2px 2px 0px var(--ink);
+  }
+  .item-info .title {
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: var(--ink);
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+  .item-info .author {
+    color: var(--graphite);
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+
+  /* Rincian Harga */
+  .price-details {
+    background: var(--card-bg);
+  }
+  .price-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    font-size: 0.98rem;
+    color: var(--ink-soft);
+    font-weight: 500;
+  }
+  .total-row {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 2.5px solid var(--ink);
+    font-weight: 700;
+    font-size: 1.35rem;
+    color: var(--ink);
+  }
+
+  /* Sisi Kanan: Pembayaran */
+  .payment-side {
+    padding: 44px;
+    background: var(--paper-2);
+    display: flex;
+    flex-direction: column;
+  }
+  .payment-side h3 {
+    font-size: 1.25rem;
+    margin-bottom: 24px;
+    font-weight: 700;
+  }
+  
+  .method-option {
+    display: flex;
+    align-items: center;
+    padding: 16px;
+    border: 2px solid var(--ink);
+    border-radius: var(--radius);
+    margin-bottom: 14px;
+    cursor: pointer;
+    background: var(--card-bg);
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 2px 2px 0px var(--ink);
+    position: relative;
+  }
+  .method-option:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 3px 0px var(--ink);
+  }
+  .method-option input {
+    margin-right: 14px;
+    accent-color: var(--pencil-red);
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+  }
+  .method-text {
+    font-weight: 700;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .method-badge {
+    font-size: 0.75rem;
+    background: var(--highlight);
+    border: 1px solid var(--ink);
+    padding: 1px 6px;
+    border-radius: 2px;
+    font-weight: 700;
+  }
+
+  .btn-pay {
+    background: var(--highlight);
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    padding: 16px;
+    border-radius: var(--radius);
+    font-family: inherit;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 32px;
+    text-align: center;
+    transition: background-color 0.2s, transform 0.15s, box-shadow 0.15s;
+    box-shadow: 3px 3px 0px var(--ink);
+  }
+  .btn-pay:hover {
+    background-color: var(--paper);
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0px var(--ink);
+  }
+  .btn-pay:disabled {
+    background-color: var(--graphite);
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  /* Success State Styling */
+  .success-wrapper {
+    padding: 60px 40px;
+    text-align: center;
+    grid-column: span 2;
+    background: var(--card-bg);
+    animation: scaleIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  @keyframes scaleIn {
+    from { transform: scale(0.95); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  .success-icon {
+    font-size: 4.5rem;
+    display: block;
+    margin-bottom: 16px;
+  }
+  .success-title {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    font-family: 'Caveat', cursive;
+    color: var(--ink);
+  }
+  .success-desc {
+    color: var(--ink-soft);
+    font-size: 1.05rem;
+    margin-bottom: 32px;
+  }
+  .success-actions {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .btn-download {
+    background: var(--ink);
+    color: var(--paper);
+    border: 2px solid var(--ink);
+    padding: 14px 32px;
+    border-radius: var(--radius);
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: none;
+    transition: background-color 0.2s, transform 0.15s, box-shadow 0.15s;
+    box-shadow: 4px 4px 0px rgba(35,31,27,0.15);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+  }
+  .btn-download:hover {
+    background: var(--pencil-red);
+    border-color: var(--pencil-red);
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px var(--ink);
+  }
+  .btn-home {
+    background: var(--card-bg);
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    padding: 14px 32px;
+    border-radius: var(--radius);
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: none;
+    transition: background-color 0.2s, transform 0.15s, box-shadow 0.15s;
+    box-shadow: 3px 3px 0px var(--ink);
+  }
+  .btn-home:hover {
+    background: var(--paper-2);
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0px var(--ink);
+  }
+
+  /* Progress bar download simulation */
+  .download-progress-container {
+    width: 100%;
+    max-width: 320px;
+    height: 8px;
+    background-color: var(--paper-2);
+    border: 2px solid var(--ink);
+    border-radius: 4px;
+    margin: 20px auto 0;
+    overflow: hidden;
+    display: none;
+  }
+  .download-progress-bar {
+    width: 0%;
+    height: 100%;
+    background-color: var(--pencil-red);
+    transition: width 0.1s linear;
+  }
+  
+  @media (max-width: 800px) {
+    .checkout-container {
+      grid-template-columns: 1fr;
+    }
+    .order-side {
+      border-right: none;
+      border-bottom: 2.5px solid var(--ink);
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <a href="index.html">← Batal dan Kembali</a>
+</div>
+
+<div class="checkout-container" id="checkout-box">
+  <!-- KIRI: RINGKASAN PRODUK -->
+  <div class="order-side">
+    <h2>Detail Pembelian</h2>
+    
+    <div class="item-preview">
+      <img id="c-img" src="" alt="Karya">
+      <div class="item-info">
+        <p class="title" id="c-title">Memuat karya...</p>
+        <p class="author" id="c-author">oleh ...</p>
+      </div>
+    </div>
+
+    <div class="price-details">
+      <div class="price-row">
+        <span>Harga Lisensi</span>
+        <span id="c-base-price">Rp0</span>
+      </div>
+      <div class="price-row">
+        <span>Biaya Layanan</span>
+        <span>Rp2.500</span>
+      </div>
+      
+      <div class="total-row">
+        <span>Total Bayar</span>
+        <span id="c-total">Rp0</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- KANAN: METODE PEMBAYARAN -->
+  <div class="payment-side">
+    <h3>Pilih Pembayaran</h3>
+    
+    <label class="method-option">
+      <input type="radio" name="payment" checked>
+      <span class="method-text">📱 QRIS <span class="method-badge">Gopay, OVO, Dana</span></span>
+    </label>
+    
+    <label class="method-option">
+      <input type="radio" name="payment">
+      <span class="method-text">🏦 Transfer Bank BCA</span>
+    </label>
+
+    <label class="method-option">
+      <input type="radio" name="payment">
+      <span class="method-text">💳 Kartu Kredit / Debit</span>
+    </label>
+
+    <button class="btn-pay" id="btn-pay" onclick="prosesBayar()">Bayar Sekarang</button>
+  </div>
+</div>
+
+<script src="js/main.js?v=2"></script>
+<script>
+  let currentProduct = null;
+
+  function formatPrice(price) {
+    if (typeof price === 'string') return price;
+    return price.toLocaleString('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).replace('IDR', 'Rp');
+  }
+
+  let selectedLicenseType = 'personal';
+
+  function muatCheckout() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const itemID = urlParams.get('id');
+    selectedLicenseType = urlParams.get('license') || 'personal';
+    const container = document.getElementById('checkout-box');
+
+    if (!itemID) {
+      tampilkanSesiInvalid();
+      return;
+    }
+
+    // Menggunakan window.RekaanDB terpusat untuk memuat data statis & lokal
+    const data = window.RekaanDB.getById(itemID);
+
+    if (data) {
+      // Check if user is trying to buy their own work
+      const userAktif = window.RekaanAuth.getUser();
+      if (userAktif && userAktif === data.author) {
+        tampilkanPesanBeliKaryaSendiri(data);
+        return;
+      }
+
+      currentProduct = data;
+      
+      // Determine the base price based on license type
+      let basePrice = data.price;
+      let licenseName = 'Lisensi Personal';
+      
+      if (selectedLicenseType === 'commercial' && data.priceCommercial) {
+        basePrice = data.priceCommercial;
+        licenseName = 'Lisensi Komersial';
+      }
+      
+      const total = basePrice + 2500;
+
+      document.getElementById('c-title').innerText = data.title + ` (${licenseName})`;
+      document.getElementById('c-author').innerText = "oleh " + data.author;
+      document.getElementById('c-img').src = data.img;
+      document.getElementById('c-img').alt = data.title;
+      
+      document.getElementById('c-base-price').innerText = formatPrice(basePrice);
+      document.getElementById('c-total').innerText = formatPrice(total);
+    } else {
+      tampilkanSesiInvalid();
+    }
+  }
+
+  function tampilkanSesiInvalid() {
+    const container = document.getElementById('checkout-box');
+    container.innerHTML = `
+      <div style="padding: 60px 40px; text-align: center; grid-column: span 2;">
+        <span style="font-size: 3rem;">⚠️</span>
+        <h2 style="margin-top:20px; font-weight:700; font-size:1.6rem;">Sesi Checkout Invalid</h2>
+        <p style="color:var(--graphite); margin: 8px 0 24px;">Produk tidak ditemukan atau keranjang belanja kosong.</p>
+        <a href="index.html" class="btn-home" style="display:inline-block; text-decoration:none;">Kembali ke Beranda</a>
+      </div>
+    `;
+  }
+
+  function tampilkanPesanBeliKaryaSendiri(data) {
+    const container = document.getElementById('checkout-box');
+    container.innerHTML = `
+      <div style="padding: 60px 40px; text-align: center; grid-column: span 2; background: var(--card-bg);">
+        <span style="font-size: 3rem; display: block; margin-bottom: 12px;">⚠️</span>
+        <h2 style="font-weight:700; font-size:1.6rem; margin-bottom: 8px;">Akses Ditolak</h2>
+        <p style="color:var(--graphite); margin: 8px 0 24px;">Anda tidak dapat membeli karya Anda sendiri (<strong>${data.title}</strong>).</p>
+        <div style="display:flex; justify-content:center; gap:16px; flex-wrap:wrap;">
+          <a href="dashboard.html?edit=${data.id}" class="btn-download" style="text-decoration:none;">Kelola Karya Ini</a>
+          <a href="index.html" class="btn-home" style="text-decoration:none;">Kembali ke Beranda</a>
+        </div>
+      </div>
+    `;
+  }
+
+  document.addEventListener('DOMContentLoaded', async () => {
+    await window.RekaanDB.init();
+    muatCheckout();
+  });
+
+  function prosesBayar() {
+    // Verifikasi tambahan agar kreator tidak dapat membeli karya sendiri
+    if (currentProduct) {
+      const userAktif = window.RekaanAuth.getUser();
+      if (userAktif && userAktif === currentProduct.author) {
+        window.RekaanToast.show('Anda tidak dapat membeli karya Anda sendiri!', 'error');
+        setTimeout(() => {
+          window.location.reload();
+        }, 1500);
+        return;
+      }
+    }
+
+    const btnPay = document.getElementById('btn-pay');
+    btnPay.disabled = true;
+    btnPay.innerHTML = `<span class="spinner spinner-dark"></span> Memproses Pembayaran...`;
+
+    // Simulasi respons gerbang pembayaran (1.5 detik)
+    setTimeout(async () => {
+      window.RekaanToast.show('Pembayaran berhasil dikonfirmasi!', 'success');
+
+      // Record transaction
+      if (currentProduct) {
+        let basePrice = currentProduct.price;
+        let licenseName = 'Personal';
+        if (selectedLicenseType === 'commercial' && currentProduct.priceCommercial) {
+          basePrice = currentProduct.priceCommercial;
+          licenseName = 'Komersial';
+        }
+
+        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        const currentMonthStr = months[new Date().getMonth()];
+
+        const tx = {
+          idTransaksi: 'TX-' + Math.floor(Math.random() * 900000 + 100000),
+          tanggal: `${new Date().getDate()} ${currentMonthStr} 2026`,
+          idKarya: currentProduct.id,
+          judulKarya: currentProduct.title,
+          tipeLisensi: licenseName,
+          pendapatan: basePrice,
+          namaPembeli: window.RekaanAuth.getUser() || 'Pembeli Tamu',
+          timestamp: Date.now()
+        };
+        
+        await window.RekaanDB.addTransaction(tx);
+      }
+
+      const container = document.getElementById('checkout-box');
+      const itemTitle = currentProduct ? currentProduct.title : "karya";
+      const sourceName = (currentProduct && currentProduct.sourceFileName) ? currentProduct.sourceFileName : "rekaan_aset.zip";
+      const licenseName = selectedLicenseType === 'commercial' ? 'Lisensi Komersial' : 'Lisensi Personal';
+      
+      container.className = "checkout-container success-state";
+      container.innerHTML = `
+        <div class="success-wrapper">
+          <span class="success-icon">🎉</span>
+          <h2 class="success-title">Pembayaran Berhasil!</h2>
+          <p class="success-desc">Lisensi <strong>${licenseName}</strong> untuk karya <strong>${itemTitle}</strong> telah aktif dan terdaftar.</p>
+          
+          <div class="success-actions">
+            <button class="btn-download" id="btn-download-asset" onclick="simulasiUnduhan()">
+              <span>📥</span> Unduh ${sourceName}
+            </button>
+            <a href="index.html" class="btn-home">Kembali ke Beranda</a>
+          </div>
+
+          <div class="download-progress-container" id="progress-container">
+            <div class="download-progress-bar" id="progress-bar"></div>
+          </div>
+        </div>
+      `;
+    }, 1500);
+  }
+
+  function simulasiUnduhan() {
+    const btnDownload = document.getElementById('btn-download-asset');
+    const progressContainer = document.getElementById('progress-container');
+    const progressBar = document.getElementById('progress-bar');
+    const sourceName = (currentProduct && currentProduct.sourceFileName) ? currentProduct.sourceFileName : "rekaan_aset.zip";
+
+    btnDownload.disabled = true;
+    btnDownload.innerHTML = `📥 Menghubungkan ke Storage...`;
+    
+    // Tampilkan progress bar
+    progressContainer.style.display = 'block';
+    
+    let progress = 0;
+    const interval = setInterval(() => {
+      progress += Math.floor(Math.random() * 15) + 5;
+      if (progress >= 100) {
+        progress = 100;
+        clearInterval(interval);
+        
+        // Selesai unduhan
+        setTimeout(() => {
+          progressBar.style.width = '100%';
+          btnDownload.innerHTML = `✅ Terunduh (${sourceName})`;
+          progressContainer.style.display = 'none';
+          
+          window.RekaanToast.show('Berkas sumber berhasil disimpan!', 'success');
+          alert('Unduhan selesai! Anda telah mengunduh berkas aset: ' + sourceName + ' beserta dokumen Lisensi Penggunaan Rekaan.');
+        }, 300);
+      } else {
+        progressBar.style.width = `${progress}%`;
+        btnDownload.innerHTML = `📥 Mengunduh ${sourceName}... ${progress}%`;
+      }
+    }, 150);
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1738 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Kreator — Rekaan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: 'Space Grotesk', sans-serif;
+    background-color: var(--paper);
+    background-image: radial-gradient(circle at 1px 1px, rgba(35,31,27,0.05) 1px, transparent 0);
+    background-size: 22px 22px;
+    color: var(--ink);
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* === SIDEBAR STYLE === */
+  .sidebar {
+    width: 260px;
+    background: var(--ink);
+    border-right: 3px solid var(--ink);
+    color: var(--paper);
+    padding: 36px 20px;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    height: 100vh;
+    z-index: 10;
+  }
+  .sidebar-logo {
+    font-family: 'Caveat', cursive;
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 44px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .sidebar-logo .dot {
+    width: 10px;
+    height: 10px;
+    background: var(--pencil-red);
+    border-radius: 50%;
+  }
+  .sidebar-menu {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .menu-item button {
+    width: 100%;
+    text-align: left;
+    padding: 14px 18px;
+    background: transparent;
+    border: 2px solid transparent;
+    color: var(--graphite);
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    border-radius: var(--radius);
+    transition: all 0.25s;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .menu-item button:hover {
+    color: var(--paper);
+    background: rgba(237,231,220,0.08);
+  }
+  .menu-item button.active {
+    background: var(--paper);
+    color: var(--ink);
+    border-color: var(--ink);
+    box-shadow: 3px 3px 0px var(--pencil-red);
+  }
+  .sidebar-footer {
+    margin-top: auto;
+  }
+  .btn-logout {
+    color: var(--pencil-red) !important;
+    border: 2px dashed rgba(193,68,59,0.3) !important;
+  }
+  .btn-logout:hover {
+    background: #faecea !important;
+    color: var(--pencil-red) !important;
+    border-color: var(--pencil-red) !important;
+  }
+
+  /* === MAIN CONTENT STYLE === */
+  .main-content {
+    margin-left: 260px;
+    flex: 1;
+    padding: 44px 50px;
+    max-width: 1100px;
+  }
+  .header-dash {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    border-bottom: 2.5px solid var(--ink);
+    padding-bottom: 24px;
+  }
+  .header-dash h1 {
+    font-family: 'Caveat', cursive;
+    font-size: 3rem;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .user-profile {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--card-bg);
+    border: 2px solid var(--ink);
+    padding: 10px 18px;
+    border-radius: var(--radius);
+    box-shadow: 4px 4px 0px var(--ink);
+  }
+  .avatar {
+    width: 44px;
+    height: 44px;
+    background: var(--pencil-red);
+    border: 2px solid var(--ink);
+    color: var(--paper);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 700;
+    font-size: 1.2rem;
+  }
+
+  /* Tab Content */
+  .tab-content {
+    display: none;
+    animation: tabFadeIn 0.35s ease;
+  }
+  .tab-content.active {
+    display: block;
+  }
+  @keyframes tabFadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* === STATS / RINGKASAN === */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+    margin-bottom: 44px;
+  }
+  .stat-card {
+    background: var(--card-bg);
+    padding: 26px 24px;
+    border-radius: var(--radius);
+    border: 2.5px solid var(--ink);
+    box-shadow: 5px 5px 0px var(--ink);
+    transition: transform 0.15s, box-shadow 0.15s;
+    position: relative;
+    overflow: hidden;
+  }
+  .stat-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0px var(--ink);
+  }
+  .stat-card h4 {
+    font-size: 0.85rem;
+    color: var(--graphite);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 700;
+  }
+  .stat-card p {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+  .stat-card .deco-icon {
+    position: absolute;
+    right: 18px;
+    bottom: 12px;
+    font-size: 2.5rem;
+    opacity: 0.12;
+    pointer-events: none;
+  }
+
+  .activity-timeline {
+    list-style: none;
+    margin-top: 20px;
+    position: relative;
+    padding-left: 20px;
+  }
+  .activity-timeline::before {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 6px;
+    bottom: 6px;
+    width: 2px;
+    background: var(--line);
+  }
+  .activity-timeline li {
+    position: relative;
+    margin-bottom: 20px;
+  }
+  .timeline-dot {
+    position: absolute;
+    left: -20px;
+    top: 5px;
+    width: 10px;
+    height: 10px;
+    background: var(--ink-soft);
+    border-radius: 50%;
+    border: 2px solid var(--card-bg);
+  }
+  .timeline-dot.success {
+    background: #1f9254;
+  }
+  .timeline-info {
+    font-size: 0.95rem;
+  }
+  .activity-title {
+    font-weight: 700;
+  }
+  .activity-time {
+    color: var(--graphite);
+    font-size: 0.85rem;
+    margin-top: 2px;
+  }
+
+  /* === TABLE / KARYA SAYA === */
+  .table-box {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    border: 2.5px solid var(--ink);
+    box-shadow: 6px 6px 0px var(--ink);
+    overflow-x: auto;
+    margin-bottom: 40px;
+  }
+  .works-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+  }
+  .works-table th, .works-table td {
+    padding: 16px 20px;
+    border-bottom: 2px solid var(--line);
+    font-size: 0.95rem;
+  }
+  .works-table th {
+    background: var(--paper-2);
+    font-weight: 700;
+    color: var(--ink);
+    border-bottom: 2.5px solid var(--ink);
+  }
+  .works-table tr:last-child td {
+    border-bottom: none;
+  }
+  .status-badge {
+    padding: 3px 8px;
+    border-radius: 2px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    background: #e6f7ed;
+    color: #1f9254;
+    border: 1px solid #1f9254;
+  }
+  .btn-action {
+    background: var(--card-bg);
+    border: 1.5px solid var(--ink);
+    padding: 5px 10px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.15s;
+    font-family: inherit;
+  }
+  .btn-action:hover {
+    background: var(--highlight);
+  }
+  .btn-action.btn-delete {
+    color: var(--pencil-red);
+    border-color: var(--pencil-red);
+  }
+  .btn-action.btn-delete:hover {
+    background: #faecea;
+  }
+
+  /* === SPLIT UPLOAD FORM & PREVIEW === */
+  .upload-split-layout {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 40px;
+    align-items: start;
+  }
+  .form-box {
+    background: var(--card-bg);
+    padding: 36px;
+    border-radius: var(--radius);
+    border: 2.5px solid var(--ink);
+    box-shadow: 6px 6px 0px var(--ink);
+  }
+  .form-group {
+    margin-bottom: 20px;
+  }
+  .form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 700;
+  }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 2px solid var(--line);
+    border-radius: var(--radius);
+    font-family: inherit;
+    font-size: 0.98rem;
+    background: var(--card-bg);
+    color: var(--ink);
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    outline: none;
+    border-color: var(--ink);
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 3px 0px var(--ink);
+  }
+
+  /* Image Preset Selectors */
+  .preset-container {
+    margin-bottom: 8px;
+  }
+  .preset-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--graphite);
+    margin-bottom: 8px;
+    display: block;
+  }
+  .preset-grid {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .preset-thumb {
+    width: 52px;
+    height: 52px;
+    object-fit: cover;
+    border-radius: 4px;
+    border: 2px solid var(--line);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .preset-thumb:hover {
+    border-color: var(--ink);
+    transform: scale(1.05);
+  }
+  .preset-thumb.active {
+    border-color: var(--pencil-red);
+    box-shadow: 0 0 0 2px var(--paper);
+    transform: scale(1.08);
+  }
+
+  .btn-submit-upload {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 14px 28px;
+    border: 2px solid var(--ink);
+    border-radius: var(--radius);
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.15s, box-shadow 0.15s;
+    box-shadow: 3px 3px 0px rgba(0,0,0,0.1);
+    width: 100%;
+    margin-top: 10px;
+  }
+  .btn-submit-upload:hover {
+    background: var(--pencil-red);
+    border-color: var(--pencil-red);
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0px var(--ink);
+  }
+
+  .preview-box {
+    background: var(--paper-2);
+    border: 2.5px solid var(--ink);
+    padding: 30px;
+    border-radius: var(--radius);
+    box-shadow: 5px 5px 0px var(--ink);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+  .preview-box h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    align-self: flex-start;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 4px;
+  }
+  
+  @media (max-width: 960px) {
+    body { flex-direction: column; }
+    .sidebar { width: 100%; height: auto; position: relative; padding: 24px; }
+    .sidebar-logo { margin-bottom: 20px; }
+    .main-content { margin-left: 0; padding: 30px 24px; }
+    .upload-split-layout { grid-template-columns: 1fr; }
+  }
+  .file-drop-area:hover, .file-drop-area.highlight {
+    border-color: var(--ink) !important;
+    background-color: var(--paper-2);
+  }
+  .btn-toggle {
+    transition: background-color 0.2s, color 0.2s;
+  }
+  .btn-toggle.active {
+    background: var(--ink) !important;
+    color: var(--paper) !important;
+  }
+  .btn-toggle:hover:not(.active) {
+    background: var(--paper-2);
+  }
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+  <div class="sidebar-logo">
+    <a href="index.html" style="text-decoration: none; color: inherit; display: flex; align-items: center;"><span class="dot"></span>Rekaan</a>
+  </div>
+  <ul class="sidebar-menu">
+    <li class="menu-item"><button class="active" onclick="switchTab('ringkasan')">📈 Ringkasan</button></li>
+    <li class="menu-item"><button onclick="switchTab('karya')">🎨 Karya Saya</button></li>
+    <li class="menu-item"><button onclick="switchTab('terbeli')">📥 Karya Terbeli</button></li>
+    <li class="menu-item"><button onclick="switchTab('wishlist')">❤️ Wishlist Saya</button></li>
+    <li class="menu-item"><button onclick="switchTab('upload')">🚀 Upload Karya</button></li>
+    <li class="menu-item"><button onclick="switchTab('profil')">👤 Profil Kreator</button></li>
+  </ul>
+  <div class="sidebar-footer">
+    <ul class="sidebar-menu">
+      <li class="menu-item"><button class="btn-logout" onclick="window.RekaanAuth.logout()">🚪 Keluar</button></li>
+    </ul>
+  </div>
+</div>
+
+<div class="main-content">
+  <div class="header-dash">
+    <div>
+      <h1 id="dash-title">Selamat Datang, Kreator!</h1>
+      <p style="color: var(--ink-soft); font-weight: 500;">Pantau performa etalasemu hari ini.</p>
+    </div>
+    <div class="user-profile">
+      <div class="avatar" id="user-avatar-char">A</div>
+      <div>
+        <p style="font-weight: 700;" id="user-profile-name">Nama Pengguna</p>
+        <p style="font-size: 0.85rem; color: var(--graphite); font-weight: 500;">Kreator Premium</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- RINGKASAN TAB -->
+  <div id="tab-ringkasan" class="tab-content active">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <h4>Total Pendapatan</h4>
+        <p id="stat-revenue">Rp0</p>
+        <span class="deco-icon">💰</span>
+      </div>
+      <div class="stat-card">
+        <h4>Karya Terjual</h4>
+        <p id="stat-sales">0 Aset</p>
+        <span class="deco-icon">📈</span>
+      </div>
+      <div class="stat-card">
+        <h4>Karya Terpajang</h4>
+        <p id="stat-works">0 Karya</p>
+        <span class="deco-icon">🎨</span>
+      </div>
+    </div>
+
+    <!-- GRAFIK TREN PENDAPATAN (SVG) -->
+    <div class="table-box" style="padding: 24px; margin: 30px 0; display:flex; flex-direction:column; gap:16px; min-height: 330px;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <h3 style="font-size:1.15rem; font-weight:700; color:var(--ink);">Tren Pendapatan Bulanan (IDR)</h3>
+          <p style="font-size:0.8rem; color:var(--graphite); margin-top:2px;">Grafik interaktif dari data riwayat transaksi penjualan Anda.</p>
+        </div>
+        <span style="font-size:0.75rem; font-weight:700; color:var(--ink); background:var(--highlight); padding:4px 10px; border-radius:4px; border:2px solid var(--ink); box-shadow: 1.5px 1.5px 0 var(--ink);">Visualizer Aset</span>
+      </div>
+      <div id="chart-wrapper" style="width: 100%; height: 220px; position:relative; overflow:visible;">
+        <!-- Dynamic SVG Chart will be rendered here -->
+      </div>
+    </div>
+
+    <!-- LOG TRANSAKSI PENJUALAN -->
+    <h3 style="font-weight: 700; margin-bottom: 16px; color: var(--ink);">Riwayat Transaksi Penjualan</h3>
+    <div class="table-box" style="margin-bottom: 20px;">
+      <table class="works-table" style="width: 100%;">
+        <thead>
+          <tr>
+            <th>ID Transaksi</th>
+            <th>Tanggal</th>
+            <th>Karya Aset</th>
+            <th>Lisensi</th>
+            <th>Pembeli</th>
+            <th>Pendapatan Bersih</th>
+          </tr>
+        </thead>
+        <tbody id="transaction-tbody">
+          <!-- Diisi dinamis -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- KARYA SAYA TAB -->
+  <div id="tab-karya" class="tab-content">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 24px; gap:16px; flex-wrap:wrap;">
+      <p style="color:var(--ink-soft); font-weight:500;">Kelola semua karya yang Anda pajang di etalase.</p>
+      
+      <div style="display:flex; gap:12px; align-items:center; width:100%; max-width:550px; justify-content:flex-end; flex-wrap:wrap;">
+        <!-- Toggle View Buttons -->
+        <div style="display:flex; border:2.5px solid var(--ink); border-radius:var(--radius); overflow:hidden; box-shadow:2px 2px 0 var(--ink);">
+          <button id="btn-view-table" class="btn-toggle active" onclick="setViewMode('table')" style="padding:8px 14px; font-weight:700; border:none; background:var(--paper); cursor:pointer; font-family:inherit; font-size:0.85rem;">📋 Tabel</button>
+          <button id="btn-view-grid" class="btn-toggle" onclick="setViewMode('grid')" style="padding:8px 14px; font-weight:700; border:none; border-left:2.5px solid var(--ink); background:var(--paper-2); cursor:pointer; font-family:inherit; font-size:0.85rem;">⬜ Grid</button>
+        </div>
+        
+        <!-- Search bar -->
+        <div style="position:relative; width:100%; max-width:280px;">
+          <input type="text" id="dash-search" placeholder="Cari karya Anda..." style="width: 100%; padding: 10px 16px 10px 38px; border: 2.5px solid var(--ink); border-radius: var(--radius); font-family: inherit; font-size: 0.95rem; background: var(--card-bg); color: var(--ink); box-shadow: 3px 3px 0 var(--ink);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:12px; top:50%; transform:translateY(-50%); color:var(--graphite); pointer-events:none;">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Table Mode -->
+    <div class="table-box" id="works-table-container">
+      <table class="works-table">
+        <thead>
+          <tr>
+            <th>Nama Karya</th>
+            <th>Kategori</th>
+            <th>Harga</th>
+            <th>Penjualan</th>
+            <th>Status</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="works-tbody">
+          <!-- Diisi dinamis -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Grid Mode (Mini Cards) -->
+    <div id="works-grid" style="display:none; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; margin-bottom: 40px;">
+      <!-- Diisi dinamis -->
+    </div>
+  </div>
+
+  <!-- KARYA TERBELI TAB -->
+  <div id="tab-terbeli" class="tab-content">
+    <div style="margin-bottom: 24px;">
+      <p style="color:var(--ink-soft); font-weight:500;">Daftar aset dan ilustrasi yang telah Anda beli dari kreator lain.</p>
+    </div>
+    
+    <div class="table-box">
+      <table class="works-table">
+        <thead>
+          <tr>
+            <th>Karya Aset</th>
+            <th>Kreator</th>
+            <th>Lisensi</th>
+            <th>Tanggal Pembelian</th>
+            <th>Harga Aset</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="purchased-tbody">
+          <!-- Diisi dinamis -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- WISHLIST SAYA TAB -->
+  <div id="tab-wishlist" class="tab-content">
+    <div style="margin-bottom: 24px;">
+      <p style="color:var(--ink-soft); font-weight:500;">Daftar karya dan aset favorit yang Anda simpan untuk dibeli nanti.</p>
+    </div>
+    
+    <div class="table-box">
+      <table class="works-table">
+        <thead>
+          <tr>
+            <th>Karya Aset</th>
+            <th>Kreator</th>
+            <th>Kategori</th>
+            <th>Harga Personal</th>
+            <th>Harga Komersial</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="wishlist-tbody">
+          <!-- Diisi dinamis -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- UPLOAD KARYA TAB -->
+  <div id="tab-upload" class="tab-content">
+    <div class="upload-split-layout">
+      
+      <div class="form-box">
+        <form id="upload-form" onsubmit="handleUpload(event)">
+          <div class="form-group">
+            <label for="title">Judul Karya</label>
+            <input type="text" id="title" placeholder="Contoh: Paket Ikon Retro Neon" required>
+          </div>
+          <div class="form-group">
+            <label for="category">Kategori</label>
+            <select id="category">
+              <option value="ilustrasi">Ilustrasi Karakter</option>
+              <option value="aset">Ikon & Set Aset</option>
+              <option value="pattern">Pattern & Tekstur</option>
+              <option value="poster">Poster & Editorial</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="price">Harga Lisensi Personal (IDR)</label>
+            <input type="number" id="price" placeholder="E.g., 85000" min="5000" required>
+          </div>
+
+          <div class="form-group" style="display:flex; align-items:center; gap:8px; margin-bottom: 20px;">
+            <input type="checkbox" id="has-commercial" onchange="toggleCommercialInput()" style="width:auto; margin:0; cursor:pointer;">
+            <label for="has-commercial" style="margin:0; cursor:pointer; font-weight:700;">Aktifkan Lisensi Komersial</label>
+          </div>
+          <div class="form-group" id="commercial-price-group" style="display:none;">
+            <label for="price-commercial">Harga Lisensi Komersial (IDR)</label>
+            <input type="number" id="price-commercial" placeholder="E.g., 250000" min="5000">
+          </div>
+
+          <div class="form-group">
+            <label>Gambar Karya</label>
+            <div style="margin-top: 0;">
+              <span class="preset-label">Unggah file gambar karya Anda sendiri (Maks 1.2MB):</span>
+              <div class="file-drop-area" id="drop-area" onclick="document.getElementById('image-upload').click()" style="border: 2px dashed var(--line); border-radius: var(--radius); padding: 20px; text-align: center; cursor: pointer; transition: background-color 0.2s, border-color 0.2s; margin-top:8px;">
+                <span style="font-size: 1.8rem; display: block; margin-bottom: 6px;">📷</span>
+                <span class="file-msg" id="image-upload-msg" style="font-size: 0.9rem; color: var(--graphite); font-weight: 700;">Klik untuk pilih gambar atau seret ke sini</span>
+                <input type="file" id="image-upload" accept="image/*" onchange="handleImageFile(this.files)" style="display: none;">
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Berkas Sumber Aset (ZIP/PSD/RAR)</label>
+            <div class="file-drop-area" id="source-drop-area" onclick="document.getElementById('source-upload').click()" style="border: 2px dashed var(--line); border-radius: var(--radius); padding: 16px; text-align: center; cursor: pointer; margin-top: 8px;">
+              <span style="font-size: 1.5rem; display: block; margin-bottom: 6px;">📦</span>
+              <span class="source-file-msg" id="source-upload-msg" style="font-size: 0.85rem; color: var(--graphite); font-weight: 700;">Pilih berkas sumber untuk pembeli</span>
+              <input type="file" id="source-upload" accept=".zip,.rar,.psd,.ai,.eps,.pdf" onchange="handleSourceFile(this.files)" style="display: none;">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="tags">Kata Kunci / Tags (pisahkan dengan koma)</label>
+            <input type="text" id="tags" placeholder="Contoh: retro, neon, 3d, ikon">
+          </div>
+
+          <div class="form-group">
+            <label for="desc">Deskripsi Karya</label>
+            <textarea id="desc" rows="4" placeholder="Jelaskan format file, resolusi, dan keunikan karyamu..." required></textarea>
+          </div>
+          <button type="submit" class="btn-submit-upload">Pajang di Etalase</button>
+        </form>
+      </div>
+
+      <div class="preview-box">
+        <h3>Live Preview Kartu</h3>
+        
+        <div class="work-card" style="transform: rotate(1deg); width: 100%; max-width: 300px; pointer-events: none; margin: 0;">
+          <div class="work-thumb">
+            <img id="prev-img" src="" alt="Preview">
+          </div>
+          <div class="work-meta">
+            <div>
+              <p class="work-title" id="prev-title">Judul Karya Baru</p>
+              <p class="work-author" id="prev-author">oleh Anda</p>
+            </div>
+            <span class="work-price" id="prev-price">Rp0</span>
+          </div>
+        </div>
+        
+        <div style="font-size:0.85rem; color:var(--graphite); font-weight:500; text-align:center;">
+          Kartu ini akan muncul di Beranda persis seperti di atas dengan filter kategori <strong id="prev-category">Ilustrasi Karakter</strong>.
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PROFIL KREATOR TAB -->
+  <div id="tab-profil" class="tab-content">
+    <div class="upload-split-layout">
+      <div class="form-box">
+        <form id="profile-form" onsubmit="handleSaveProfile(event)">
+          <div class="form-group">
+            <label for="profile-name">Nama Lengkap (Display Name)</label>
+            <input type="text" id="profile-name" required>
+          </div>
+          <div class="form-group">
+            <label for="profile-email">Alamat Email</label>
+            <input type="email" id="profile-email" required>
+          </div>
+          <div class="form-group">
+            <label for="profile-bio">Bio Singkat</label>
+            <textarea id="profile-bio" rows="4" placeholder="Tulis bio singkat untuk menarik minat calon pembeli..."></textarea>
+          </div>
+          <div class="form-group">
+            <label>Warna Avatar</label>
+            <div style="display:flex; gap:12px; margin-top:8px; flex-wrap:wrap;">
+              <label style="display:flex; align-items:center; gap:6px; font-weight:500; cursor:pointer;">
+                <input type="radio" name="avatar-color" value="#C1443B" checked style="accent-color:#C1443B; width:16px; height:16px;">
+                <span style="display:inline-block; width:18px; height:18px; background:#C1443B; border-radius:50%; border:1px solid var(--ink);"></span> Pencil Red
+              </label>
+              <label style="display:flex; align-items:center; gap:6px; font-weight:500; cursor:pointer;">
+                <input type="radio" name="avatar-color" value="#231F1B" style="accent-color:#231F1B; width:16px; height:16px;">
+                <span style="display:inline-block; width:18px; height:18px; background:#231F1B; border-radius:50%; border:1px solid var(--ink);"></span> Ink
+              </label>
+              <label style="display:flex; align-items:center; gap:6px; font-weight:500; cursor:pointer;">
+                <input type="radio" name="avatar-color" value="#E8B84B" style="accent-color:#E8B84B; width:16px; height:16px;">
+                <span style="display:inline-block; width:18px; height:18px; background:#E8B84B; border-radius:50%; border:1px solid var(--ink);"></span> Highlight
+              </label>
+              <label style="display:flex; align-items:center; gap:6px; font-weight:500; cursor:pointer;">
+                <input type="radio" name="avatar-color" value="#8B8478" style="accent-color:#8B8478; width:16px; height:16px;">
+                <span style="display:inline-block; width:18px; height:18px; background:#8B8478; border-radius:50%; border:1px solid var(--ink);"></span> Graphite
+              </label>
+            </div>
+          </div>
+          <button type="submit" class="btn-submit-upload">Simpan Perubahan Profil</button>
+        </form>
+      </div>
+      
+      <div class="preview-box">
+        <h3>Preview Profil Kreator</h3>
+        <div style="text-align:center; padding:20px; width:100%;">
+          <div id="prev-profile-avatar" style="width:70px; height:70px; border-radius:50%; background:#C1443B; color:var(--paper); border:2.5px solid var(--ink); display:flex; align-items:center; justify-content:center; font-size:2rem; font-weight:700; margin:0 auto 16px; box-shadow:3px 3px 0 var(--ink);">A</div>
+          <h4 id="prev-profile-name" style="font-size:1.4rem; font-weight:700; margin-bottom:4px;">Nama Pengguna</h4>
+          <p id="prev-profile-email" style="font-size:0.9rem; color:var(--graphite); margin-bottom:12px; font-weight:500;">nama@email.com</p>
+          <hr style="border:none; border-top:2px dashed var(--line); margin:16px 0;">
+          <p id="prev-profile-bio" style="font-size:0.95rem; line-height:1.5; color:var(--ink-soft); font-style:italic;">"Belum menulis bio singkat..."</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="js/main.js?v=2"></script>
+<script>
+  // Check auth session
+  const userAktif = window.RekaanAuth.getUser();
+  if (!userAktif) {
+    window.location.href = 'login.html';
+  } else {
+    // Render profile text
+    document.getElementById('user-profile-name').innerText = userAktif;
+    document.getElementById('user-avatar-char').innerText = userAktif.charAt(0).toUpperCase();
+    document.getElementById('prev-author').innerText = "oleh " + userAktif;
+    document.getElementById('dash-title').innerText = "Selamat Datang, " + userAktif + "!";
+    
+    // Apply avatar color
+    const savedColor = window.safeStorage.getItem('userAvatarColor') || '#C1443B';
+    document.getElementById('user-avatar-char').style.backgroundColor = savedColor;
+  }
+
+  function formatPrice(price) {
+    if (typeof price === 'string') return price;
+    return price.toLocaleString('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).replace('IDR', 'Rp');
+  }
+
+
+
+  // Ringkasan Stats Calculation
+  function calculateStats() {
+    const allProducts = window.RekaanDB.getAll();
+    const myProducts = allProducts.filter(p => p.author === userAktif);
+    const txs = window.RekaanDB.getTransactions(userAktif);
+    
+    let totalSales = txs.length;
+    let totalRevenue = 0;
+    
+    txs.forEach(t => {
+      totalRevenue += t.pendapatan;
+    });
+
+    document.getElementById('stat-revenue').innerText = formatPrice(totalRevenue);
+    document.getElementById('stat-sales').innerText = totalSales + " Aset";
+    document.getElementById('stat-works').innerText = myProducts.length + " Karya";
+    
+    // Render Transaction Log Table
+    const txBody = document.getElementById('transaction-tbody');
+    if (txBody) {
+      txBody.innerHTML = '';
+      if (txs.length === 0) {
+        txBody.innerHTML = `
+          <tr>
+            <td colspan="6" style="text-align: center; padding: 30px; color: var(--graphite); font-weight: 500;">
+              Belum ada data transaksi penjualan.
+            </td>
+          </tr>
+        `;
+      } else {
+        txs.slice(0, 8).forEach(t => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td><strong>${t.idTransaksi}</strong></td>
+            <td>${t.tanggal}</td>
+            <td>${t.judulKarya}</td>
+            <td><span class="status-badge" style="background:${t.tipeLisensi === 'Komersial' ? 'var(--highlight)' : 'var(--paper-2)'}; border-color:var(--ink); font-size:0.75rem; padding: 2px 8px;">${t.tipeLisensi}</span></td>
+            <td>${t.namaPembeli}</td>
+            <td style="font-weight:700; color:var(--pencil-red);">${formatPrice(t.pendapatan)}</td>
+          `;
+          txBody.appendChild(tr);
+        });
+      }
+    }
+
+    // Render Income SVG Chart
+    renderChart();
+  }
+
+  // Visualizer SVG Line Chart
+  function renderChart() {
+    const chartWrapper = document.getElementById('chart-wrapper');
+    if (!chartWrapper) return;
+
+    const txs = window.RekaanDB.getTransactions(userAktif);
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const currentMonthIdx = new Date().getMonth();
+    
+    const last5Months = [];
+    for (let i = 4; i >= 0; i--) {
+      let mIdx = currentMonthIdx - i;
+      if (mIdx < 0) mIdx += 12;
+      last5Months.push(months[mIdx]);
+    }
+
+    const revenueMap = {};
+    last5Months.forEach(m => revenueMap[m] = 0);
+
+    txs.forEach(tx => {
+      const parts = tx.tanggal.split(' ');
+      if (parts.length >= 2) {
+        const monthLabel = parts[1];
+        if (revenueMap[monthLabel] !== undefined) {
+          revenueMap[monthLabel] += tx.pendapatan;
+        }
+      }
+    });
+
+    const dataPoints = last5Months.map(m => revenueMap[m]);
+    const maxVal = Math.max(...dataPoints, 100000); // Scale up to at least 100k
+    
+    const w = 500;
+    const h = 200;
+    const paddingLeft = 65;
+    const paddingRight = 20;
+    const paddingTop = 25;
+    const paddingBottom = 30;
+    const chartWidth = w - paddingLeft - paddingRight;
+    const chartHeight = h - paddingTop - paddingBottom;
+
+    const points = [];
+    dataPoints.forEach((val, idx) => {
+      const x = paddingLeft + (idx / 4) * chartWidth;
+      const y = h - paddingBottom - (val / maxVal) * chartHeight;
+      points.push({ x, y, val, month: last5Months[idx] });
+    });
+
+    let pathD = `M ${points[0].x} ${points[0].y}`;
+    for (let i = 1; i < points.length; i++) {
+      pathD += ` L ${points[i].x} ${points[i].y}`;
+    }
+
+    let areaD = `${pathD} L ${points[points.length-1].x} ${h - paddingBottom} L ${points[0].x} ${h - paddingBottom} Z`;
+
+    let gridLines = '';
+    for (let i = 0; i <= 4; i++) {
+      const yVal = maxVal * (i / 4);
+      const y = h - paddingBottom - (i / 4) * chartHeight;
+      gridLines += `
+        <line x1="${paddingLeft}" y1="${y}" x2="${w - paddingRight}" y2="${y}" stroke="var(--line)" stroke-width="1" stroke-dasharray="4,4" />
+        <text x="${paddingLeft - 8}" y="${y + 4}" fill="var(--graphite)" font-size="9" font-weight="700" text-anchor="end">${formatPriceK(yVal)}</text>
+      `;
+    }
+
+    let xLabels = '';
+    points.forEach(p => {
+      xLabels += `
+        <text x="${p.x}" y="${h - 8}" fill="var(--ink)" font-size="10" font-weight="700" text-anchor="middle">${p.month}</text>
+        <line x1="${p.x}" y1="${h - paddingBottom}" x2="${p.x}" y2="${h - paddingBottom + 4}" stroke="var(--ink)" stroke-width="1.5" />
+      `;
+    });
+
+    let circles = '';
+    points.forEach((p, idx) => {
+      circles += `
+        <g class="chart-point-group" style="cursor:pointer;">
+          <circle cx="${p.x}" cy="${p.y}" r="5" fill="var(--pencil-red)" stroke="var(--ink)" stroke-width="2" />
+          <circle cx="${p.x}" cy="${p.y}" r="22" fill="transparent" style="cursor:pointer;" onmouseover="showChartTooltip(event, '${p.month}', '${formatPrice(p.val)}')" onmouseout="hideChartTooltip()" />
+        </g>
+      `;
+    });
+
+    chartWrapper.innerHTML = `
+      <svg viewBox="0 0 ${w} ${h}" width="100%" height="100%" style="overflow:visible;">
+        <line x1="${paddingLeft}" y1="${h - paddingBottom}" x2="${w - paddingRight}" y2="${h - paddingBottom}" stroke="var(--ink)" stroke-width="2" />
+        <line x1="${paddingLeft}" y1="${paddingTop}" x2="${paddingLeft}" y2="${h - paddingBottom}" stroke="var(--ink)" stroke-width="2" />
+        
+        ${gridLines}
+        ${xLabels}
+        <path d="${areaD}" fill="var(--paper-2)" opacity="0.4" />
+        <path d="${pathD}" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        ${circles}
+      </svg>
+      <div id="chart-tooltip" style="position:fixed; display:none; background:var(--ink); color:var(--paper); padding:6px 12px; border:2px solid var(--ink); border-radius:var(--radius); font-size:0.8rem; font-weight:700; pointer-events:none; box-shadow:3px 3px 0 var(--highlight); z-index:999;"></div>
+    `;
+  }
+
+  function formatPriceK(val) {
+    if (val >= 1000000) return 'Rp' + (val / 1000000).toFixed(1) + 'jt';
+    if (val >= 1000) return 'Rp' + (val / 1000).toFixed(0) + 'rb';
+    return 'Rp' + val;
+  }
+
+  window.showChartTooltip = function(e, month, valStr) {
+    const tooltip = document.getElementById('chart-tooltip');
+    if (!tooltip) return;
+    tooltip.innerHTML = `<strong>${month}</strong>: ${valStr}`;
+    tooltip.style.display = 'block';
+    tooltip.style.left = (e.clientX + 12) + 'px';
+    tooltip.style.top = (e.clientY - 35) + 'px';
+  };
+
+  window.hideChartTooltip = function() {
+    const tooltip = document.getElementById('chart-tooltip');
+    if (tooltip) tooltip.style.display = 'none';
+  };
+
+  // Toggle mode table/grid
+  let viewMode = window.safeStorage.getItem('dashViewMode') || 'table';
+  window.setViewMode = function(mode) {
+    viewMode = mode;
+    window.safeStorage.setItem('dashViewMode', mode);
+    
+    const btnTable = document.getElementById('btn-view-table');
+    const btnGrid = document.getElementById('btn-view-grid');
+    const tableContainer = document.getElementById('works-table-container');
+    const gridContainer = document.getElementById('works-grid');
+    
+    if (btnTable && btnGrid && tableContainer && gridContainer) {
+      if (mode === 'grid') {
+        btnTable.classList.remove('active');
+        btnGrid.classList.add('active');
+        tableContainer.style.display = 'none';
+        gridContainer.style.display = 'grid';
+      } else {
+        btnTable.classList.add('active');
+        btnGrid.classList.remove('active');
+        tableContainer.style.display = 'block';
+        gridContainer.style.display = 'none';
+      }
+    }
+    renderKaryaTable();
+  };
+
+  // Search input event
+  let searchQuery = '';
+  const searchInput = document.getElementById('dash-search');
+  if (searchInput) {
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value.toLowerCase().trim();
+      renderKaryaTable();
+    });
+  }
+
+  // Render Karya Saya Table & Grid
+  function renderKaryaTable() {
+    const allProducts = window.RekaanDB.getAll();
+    let myProducts = allProducts.filter(p => p.author === userAktif);
+    
+    if (searchQuery !== '') {
+      myProducts = myProducts.filter(p => 
+        p.title.toLowerCase().includes(searchQuery) ||
+        p.category.toLowerCase().includes(searchQuery) ||
+        (p.desc && p.desc.toLowerCase().includes(searchQuery))
+      );
+    }
+    
+    if (viewMode === 'grid') {
+      const gridContainer = document.getElementById('works-grid');
+      if (!gridContainer) return;
+      gridContainer.innerHTML = '';
+      
+      if (myProducts.length === 0) {
+        gridContainer.innerHTML = `
+          <div style="grid-column: 1 / -1; text-align: center; padding: 60px; background: var(--card-bg); border: 2.5px solid var(--ink); border-radius: var(--radius); box-shadow: 4px 4px 0 var(--ink);">
+            <span style="font-size: 2.5rem;">🔍</span>
+            <p style="color: var(--graphite); font-weight: 700; margin-top: 10px;">
+              ${searchQuery !== '' ? 'Karya tidak ditemukan.' : 'Belum ada karya di etalase Anda.'}
+            </p>
+          </div>
+        `;
+        return;
+      }
+      
+      myProducts.forEach((p, idx) => {
+        const rot = idx % 2 === 0 ? 0.8 : -0.8;
+        const card = document.createElement('div');
+        card.className = 'work-card';
+        card.style.cssText = `transform: rotate(${rot}deg); width: 100%; transition: all 0.2s; margin: 0; box-shadow: 8px 8px 0px var(--ink); border: 2.5px solid var(--ink);`;
+        
+        card.onmouseenter = () => {
+          card.style.transform = 'rotate(0deg) translateY(-6px) scale(1.02)';
+          card.style.boxShadow = '10px 10px 0px var(--ink)';
+        };
+        card.onmouseleave = () => {
+          card.style.transform = `rotate(${rot}deg)`;
+          card.style.boxShadow = '8px 8px 0px var(--ink)';
+        };
+        
+        card.innerHTML = `
+          <div class="work-thumb" style="position:relative; height: 180px; overflow:hidden; border-bottom: 2.5px solid var(--ink);">
+            <a href="detail.html?id=${p.id}" target="_blank">
+              <img src="${p.img}" style="width:100%; height:100%; object-fit:cover;" alt="${p.title}">
+            </a>
+            <span class="status-badge" style="position:absolute; top:10px; right:10px; background:var(--highlight); border-color:var(--ink); box-shadow:1.5px 1.5px 0 var(--ink); font-size:0.75rem; text-transform:capitalize; padding: 2px 8px;">${p.category}</span>
+          </div>
+          <div class="work-meta" style="padding: 16px; display:flex; flex-direction:column; gap:8px;">
+            <div>
+              <a href="detail.html?id=${p.id}" target="_blank" style="text-decoration:none;">
+                <p class="work-title" style="font-size:1.15rem; font-weight:700; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:var(--ink); text-decoration:underline; text-decoration-color:transparent; transition:text-decoration-color 0.2s;" onmouseover="this.style.textDecorationColor='var(--ink)'" onmouseout="this.style.textDecorationColor='transparent'">${p.title}</p>
+              </a>
+              <p class="work-author" style="font-size:0.85rem; color:var(--graphite); font-weight:500; margin-top:2px;">Terjual: <strong>${p.sales || 0} kali</strong></p>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top: 6px; gap:8px;">
+              <span class="work-price" style="font-size:1.1rem; font-weight:700; color:var(--pencil-red);">${formatPrice(p.price)}</span>
+              <div style="display:flex; gap:6px;">
+                <a href="detail.html?id=${p.id}" target="_blank" class="btn-action" style="padding:4px 8px; font-size:0.75rem; text-decoration:none; display:inline-flex; align-items:center; gap:2px;">👁️ Lihat</a>
+                ${p.isDynamic ? `
+                  <button onclick="editKarya('${p.id}')" class="btn-action" style="padding:4px 8px; font-size:0.75rem;">✏️ Edit</button>
+                  <button onclick="hapusKarya('${p.id}')" class="btn-action btn-delete" style="padding:4px 8px; font-size:0.75rem;">🗑️ Hapus</button>
+                ` : `<span style="font-size:10px; color:var(--graphite); font-weight:700; padding: 4px 6px; background:var(--paper-2); border:1.5px solid var(--ink); border-radius:4px;">Bawaan</span>`}
+              </div>
+            </div>
+          </div>
+        `;
+        gridContainer.appendChild(card);
+      });
+    } else {
+      const tbody = document.getElementById('works-tbody');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+
+      if (myProducts.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" style="text-align: center; padding: 40px; color: var(--graphite); font-weight: 500;">
+              ${searchQuery !== '' ? 'Karya tidak ditemukan.' : 'Belum ada karya di etalase Anda.'}
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      myProducts.forEach(p => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>
+            <a href="detail.html?id=${p.id}" target="_blank" style="display:flex; align-items:center; gap:12px; text-decoration:none; color:inherit;">
+              <img src="${p.img}" style="width:40px; height:40px; object-fit:cover; border-radius:4px; border: 2px solid var(--ink);" alt="">
+              <strong style="text-decoration:underline; text-decoration-color:transparent; transition:all 0.2s;" onmouseover="this.style.textDecorationColor='var(--ink)'" onmouseout="this.style.textDecorationColor='transparent'">${p.title}</strong>
+            </a>
+          </td>
+          <td><span style="text-transform: capitalize;">${p.category}</span></td>
+          <td>${formatPrice(p.price)}</td>
+          <td>${p.sales || 0} kali</td>
+          <td><span class="status-badge" style="background:#bdecb6; border-color:var(--ink); font-size:0.75rem; padding:2px 8px;">Aktif</span></td>
+          <td>
+            <div style="display:flex; gap:8px;">
+              <a href="detail.html?id=${p.id}" target="_blank" class="btn-action" style="text-decoration:none; display:inline-flex; align-items:center; gap:4px;">👁️ Lihat</a>
+              ${p.isDynamic ? `
+                <button onclick="editKarya('${p.id}')" class="btn-action">✏️ Edit</button>
+                <button onclick="hapusKarya('${p.id}')" class="btn-action btn-delete">🗑️ Hapus</button>
+              ` : `<span style="font-size:11px; color:var(--graphite); font-weight:700; padding: 5px 8px; background:var(--paper-2); border:1.5px solid var(--ink); border-radius:4px;">Bawaan</span>`}
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+  }
+
+  // Simulasi penjualan dinonaktifkan
+
+  // Hapus Karya
+  window.hapusKarya = async function(id) {
+    if (confirm('Apakah Anda yakin ingin menghapus karya ini dari etalase?')) {
+      await window.RekaanDB.delete(id);
+      window.RekaanToast.show('Karya berhasil dihapus dari etalase.', 'success');
+      
+      // Cleanup associated transactions (optional)
+      let list = [];
+      try {
+        list = JSON.parse(window.safeStorage.getItem('transaksiRekaan')) || [];
+      } catch (e) {}
+      const updatedList = list.filter(t => t.idKarya !== id);
+      window.safeStorage.setItem('transaksiRekaan', JSON.stringify(updatedList));
+
+      renderKaryaTable();
+      calculateStats();
+    }
+  };
+
+  // Edit State variables
+  let isEditing = false;
+  let editingId = null;
+  let selectedSourceFileName = '';
+
+  window.toggleCommercialInput = function() {
+    const hasComm = document.getElementById('has-commercial').checked;
+    const group = document.getElementById('commercial-price-group');
+    const input = document.getElementById('price-commercial');
+    if (hasComm) {
+      group.style.display = 'block';
+      input.setAttribute('required', 'true');
+    } else {
+      group.style.display = 'none';
+      input.removeAttribute('required');
+      input.value = '';
+    }
+  };
+
+  window.handleImageFile = function(files) {
+    if (!files || files.length === 0) return;
+    const file = files[0];
+    
+    // Limit to 1.2MB to avoid localStorage capacity overflow
+    if (file.size > 1.2 * 1024 * 1024) {
+      window.RekaanToast.show('Ukuran gambar terlalu besar. Maksimal adalah 1.2MB.', 'error');
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      selectedImage = e.target.result;
+      document.getElementById('prev-img').src = selectedImage;
+      
+      const msg = document.getElementById('image-upload-msg');
+      msg.innerText = `Gambar terpilih: ${file.name} (${(file.size / 1024).toFixed(0)} KB)`;
+      
+      // Deselect preset images
+      document.querySelectorAll('.preset-thumb').forEach(t => t.classList.remove('active'));
+      window.RekaanToast.show('Gambar berhasil diunggah!', 'success');
+    };
+    reader.readAsDataURL(file);
+  };
+
+  window.handleSourceFile = function(files) {
+    if (!files || files.length === 0) return;
+    const file = files[0];
+    selectedSourceFileName = file.name;
+    
+    const msg = document.getElementById('source-upload-msg');
+    msg.innerHTML = `<span style="color: #1f9254;">✓ Terkonfirmasi:</span> <strong>${file.name}</strong>`;
+    window.RekaanToast.show('Berkas sumber terkonfirmasi!', 'success');
+  };
+
+  function setupDragAndDrop() {
+    const dropArea = document.getElementById('drop-area');
+    const sourceDropArea = document.getElementById('source-drop-area');
+    if (!dropArea || !sourceDropArea) return;
+
+    ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+      dropArea.addEventListener(eventName, preventDefaults, false);
+      sourceDropArea.addEventListener(eventName, preventDefaults, false);
+    });
+
+    function preventDefaults(e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+
+    ['dragenter', 'dragover'].forEach(eventName => {
+      dropArea.addEventListener(eventName, () => dropArea.classList.add('highlight'), false);
+      sourceDropArea.addEventListener(eventName, () => sourceDropArea.classList.add('highlight'), false);
+    });
+
+    ['dragleave', 'drop'].forEach(eventName => {
+      dropArea.addEventListener(eventName, () => dropArea.classList.remove('highlight'), false);
+      sourceDropArea.addEventListener(eventName, () => sourceDropArea.classList.remove('highlight'), false);
+    });
+
+    dropArea.addEventListener('drop', (e) => {
+      const dt = e.dataTransfer;
+      handleImageFile(dt.files);
+    });
+
+    sourceDropArea.addEventListener('drop', (e) => {
+      const dt = e.dataTransfer;
+      handleSourceFile(dt.files);
+    });
+  }
+
+  window.editKarya = function(id) {
+    const product = window.RekaanDB.getById(id);
+    if (!product) {
+      window.RekaanToast.show('Karya tidak ditemukan.', 'error');
+      return;
+    }
+
+    if (product.author !== userAktif || !product.isDynamic) {
+      window.RekaanToast.show('Anda hanya dapat mengedit karya Anda sendiri.', 'error');
+      return;
+    }
+
+    isEditing = true;
+    editingId = id;
+
+    // Switch to upload tab (acting as edit mode)
+    const contents = document.querySelectorAll('.tab-content');
+    contents.forEach(content => content.classList.remove('active'));
+
+    const buttons = document.querySelectorAll('.sidebar-menu button');
+    buttons.forEach(btn => btn.classList.remove('active'));
+
+    document.getElementById('tab-upload').classList.add('active');
+    const uploadBtn = Array.from(buttons).find(b => b.getAttribute('onclick') && b.getAttribute('onclick').includes('upload'));
+    if (uploadBtn) {
+      uploadBtn.classList.add('active');
+    }
+
+    // Fill form fields
+    document.getElementById('title').value = product.title;
+    document.getElementById('category').value = product.category;
+    document.getElementById('price').value = product.price;
+    document.getElementById('desc').value = product.desc || '';
+    document.getElementById('tags').value = product.tags || '';
+    
+    // Commercial setup
+    const hasComm = !!product.priceCommercial;
+    document.getElementById('has-commercial').checked = hasComm;
+    if (hasComm) {
+      document.getElementById('commercial-price-group').style.display = 'block';
+      document.getElementById('price-commercial').value = product.priceCommercial;
+      document.getElementById('price-commercial').setAttribute('required', 'true');
+    } else {
+      document.getElementById('commercial-price-group').style.display = 'none';
+      document.getElementById('price-commercial').value = '';
+      document.getElementById('price-commercial').removeAttribute('required');
+    }
+
+    // Source File Setup
+    selectedSourceFileName = product.sourceFileName || '';
+    const srcMsg = document.getElementById('source-upload-msg');
+    if (selectedSourceFileName) {
+      srcMsg.innerHTML = `<span style="color: #1f9254;">✓ Terpilih:</span> <strong>${selectedSourceFileName}</strong>`;
+    } else {
+      srcMsg.innerHTML = `Pilih berkas sumber untuk pembeli`;
+    }
+
+    // Select image
+    selectedImage = product.img || DEFAULT_PLACEHOLDER;
+    document.getElementById('prev-img').src = selectedImage;
+    if (product.img && product.img !== DEFAULT_PLACEHOLDER) {
+      document.getElementById('image-upload-msg').innerText = "Gambar Kustom Terpasang (Edit)";
+    } else {
+      document.getElementById('image-upload-msg').innerText = "Klik untuk pilih gambar atau seret ke sini";
+    }
+
+    // UI Updates
+    document.getElementById('dash-title').innerText = "Edit Karya: " + product.title;
+    document.querySelector('.btn-submit-upload').innerText = "Simpan Perubahan";
+
+    // Update Preview Card
+    const prevTitle = document.getElementById('prev-title');
+    const prevPrice = document.getElementById('prev-price');
+    const prevCategory = document.getElementById('prev-category');
+    prevTitle.innerText = product.title;
+    const catSelect = document.getElementById('category');
+    prevCategory.innerText = catSelect.options[catSelect.selectedIndex].text;
+    
+    const priceVal = product.price;
+    if (priceVal >= 1000) {
+      prevPrice.innerText = 'Rp' + (priceVal / 1000) + 'rb';
+    } else {
+      prevPrice.innerText = 'Rp' + priceVal;
+    }
+  };
+
+  function cancelEdit() {
+    isEditing = false;
+    editingId = null;
+    selectedSourceFileName = '';
+    const form = document.getElementById('upload-form');
+    if (form) form.reset();
+    
+    // Reset drop area texts
+    document.getElementById('image-upload-msg').innerText = "Klik untuk pilih gambar atau seret ke sini";
+    document.getElementById('source-upload-msg').innerHTML = "Pilih berkas sumber untuk pembeli";
+    
+    // Reset commercial license
+    document.getElementById('has-commercial').checked = false;
+    toggleCommercialInput();
+
+    const btn = document.querySelector('.btn-submit-upload');
+    if (btn) btn.innerText = "Pajang di Etalase";
+    selectedImage = DEFAULT_PLACEHOLDER;
+    document.getElementById('prev-img').src = selectedImage;
+  }
+
+  // Switch Tab
+  function switchTab(tabName) {
+    const contents = document.querySelectorAll('.tab-content');
+    contents.forEach(content => content.classList.remove('active'));
+
+    const buttons = document.querySelectorAll('.sidebar-menu button');
+    buttons.forEach(btn => btn.classList.remove('active'));
+
+    document.getElementById('tab-' + tabName).classList.add('active');
+    
+    // Set active button
+    const targetBtn = Array.from(buttons).find(b => b.getAttribute('onclick') && b.getAttribute('onclick').includes(tabName));
+    if (targetBtn) {
+      targetBtn.classList.add('active');
+    }
+
+    const title = document.getElementById('dash-title');
+    if(tabName === 'ringkasan') {
+      title.innerText = "Selamat Datang, " + userAktif + "!";
+      cancelEdit();
+      calculateStats();
+    }
+    if(tabName === 'karya') {
+      title.innerText = "Koleksi Karya Kamu";
+      cancelEdit();
+      renderKaryaTable();
+    }
+    if(tabName === 'terbeli') {
+      title.innerText = "Karya yang Dibeli";
+      cancelEdit();
+      renderPurchasedTable();
+    }
+    if(tabName === 'wishlist') {
+      title.innerText = "Wishlist Saya";
+      cancelEdit();
+      renderWishlistTable();
+    }
+    if(tabName === 'upload') {
+      if (!isEditing) {
+        title.innerText = "Upload Karya Baru";
+        cancelEdit();
+        initUploadForm();
+      }
+    }
+    if(tabName === 'profil') {
+      title.innerText = "Profil Kreator";
+      cancelEdit();
+      initProfileForm();
+    }
+  }
+
+  // Default placeholder image when no image is uploaded (Clean SVG)
+  const DEFAULT_PLACEHOLDER = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><rect width="800" height="600" fill="%23EDE7DC"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="700" fill="%23231F1B">PRATINJAU KARYA</text></svg>';
+  let selectedImage = DEFAULT_PLACEHOLDER;
+
+  function initUploadForm() {
+    const titleInput = document.getElementById('title');
+    const priceInput = document.getElementById('price');
+    const categorySelect = document.getElementById('category');
+    
+    const prevTitle = document.getElementById('prev-title');
+    const prevPrice = document.getElementById('prev-price');
+    const prevCategory = document.getElementById('prev-category');
+
+    function updatePreview() {
+      prevTitle.innerText = titleInput.value || "Judul Karya Baru";
+      prevCategory.innerText = categorySelect.options[categorySelect.selectedIndex].text;
+      
+      const priceVal = parseInt(priceInput.value) || 0;
+      if (priceVal >= 1000) {
+        prevPrice.innerText = 'Rp' + (priceVal / 1000) + 'rb';
+      } else {
+        prevPrice.innerText = 'Rp' + priceVal;
+      }
+    }
+
+    titleInput.addEventListener('input', updatePreview);
+    priceInput.addEventListener('input', updatePreview);
+    categorySelect.addEventListener('change', updatePreview);
+    
+    selectedImage = DEFAULT_PLACEHOLDER;
+    document.getElementById('prev-img').src = selectedImage;
+    updatePreview();
+  }
+
+  async function handleUpload(e) {
+    e.preventDefault();
+    
+    const titleInput = document.getElementById('title').value;
+    const categoryInput = document.getElementById('category').value;
+    const priceInput = parseInt(document.getElementById('price').value) || 0;
+    const descInput = document.getElementById('desc').value;
+    const tagsInput = document.getElementById('tags').value.trim();
+
+    const hasCommercial = document.getElementById('has-commercial').checked;
+    const priceCommercial = hasCommercial ? (parseInt(document.getElementById('price-commercial').value) || 0) : 0;
+
+    if (isEditing && editingId) {
+      // Edit mode
+      const product = window.RekaanDB.getById(editingId);
+      if (!product || product.author !== userAktif || !product.isDynamic) {
+        window.RekaanToast.show('Anda tidak memiliki akses untuk mengedit karya ini.', 'error');
+        cancelEdit();
+        return;
+      }
+
+      const updatedProduct = {
+        title: titleInput,
+        category: categoryInput,
+        price: priceInput,
+        desc: descInput,
+        img: selectedImage,
+        priceCommercial: priceCommercial,
+        sourceFileName: selectedSourceFileName,
+        tags: tagsInput
+      };
+
+      const success = await window.RekaanDB.update(editingId, updatedProduct);
+      if (success) {
+        window.RekaanToast.show('Perubahan karya berhasil disimpan!', 'success');
+      } else {
+        window.RekaanToast.show('Gagal menyimpan perubahan.', 'error');
+      }
+      
+      cancelEdit();
+      switchTab('karya');
+    } else {
+      // Add mode
+      const generateId = titleInput.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      let finalId = generateId;
+      let counter = 1;
+      while (window.RekaanDB.getById(finalId)) {
+        finalId = `${generateId}-${counter}`;
+        counter++;
+      }
+
+      const karyaBaru = {
+        id: finalId,
+        title: titleInput,
+        author: userAktif,
+        price: priceInput,
+        category: categoryInput,
+        desc: descInput,
+        img: selectedImage,
+        sales: 0,
+        priceCommercial: priceCommercial,
+        sourceFileName: selectedSourceFileName,
+        tags: tagsInput
+      };
+
+      await window.RekaanDB.add(karyaBaru);
+      window.RekaanToast.show('Karya baru Anda berhasil dipajang di etalase!', 'success');
+      
+      cancelEdit();
+      switchTab('karya');
+    }
+  }
+
+  // Profile Form controller
+  function initProfileForm() {
+    const profileName = document.getElementById('profile-name');
+    const profileEmail = document.getElementById('profile-email');
+    const profileBio = document.getElementById('profile-bio');
+    
+    const prevProfileName = document.getElementById('prev-profile-name');
+    const prevProfileEmail = document.getElementById('prev-profile-email');
+    const prevProfileBio = document.getElementById('prev-profile-bio');
+    const prevProfileAvatar = document.getElementById('prev-profile-avatar');
+
+    const currentEmail = window.safeStorage.getItem('userEmail') || (userAktif.toLowerCase().replace(/\s+/g, '') + '@email.com');
+    const currentBio = window.safeStorage.getItem('userBio') || '';
+    const currentAvatarColor = window.safeStorage.getItem('userAvatarColor') || '#C1443B';
+
+    profileName.value = userAktif;
+    profileEmail.value = currentEmail;
+    profileBio.value = currentBio;
+
+    const radios = document.getElementsByName('avatar-color');
+    radios.forEach(radio => {
+      if (radio.value === currentAvatarColor) {
+        radio.checked = true;
+      }
+    });
+
+    function updateProfilePreview() {
+      prevProfileName.innerText = profileName.value || "Nama Pengguna";
+      prevProfileEmail.innerText = profileEmail.value || "nama@email.com";
+      prevProfileBio.innerText = profileBio.value.trim() !== '' ? `"${profileBio.value}"` : '"Belum menulis bio singkat..."';
+      
+      const selectedColor = Array.from(radios).find(r => r.checked)?.value || '#C1443B';
+      prevProfileAvatar.style.backgroundColor = selectedColor;
+      prevProfileAvatar.innerText = (profileName.value || "A").charAt(0).toUpperCase();
+    }
+
+    profileName.addEventListener('input', updateProfilePreview);
+    profileEmail.addEventListener('input', updateProfilePreview);
+    profileBio.addEventListener('input', updateProfilePreview);
+    radios.forEach(r => r.addEventListener('change', updateProfilePreview));
+
+    updateProfilePreview();
+  }
+
+  async function handleSaveProfile(e) {
+    e.preventDefault();
+    const profileName = document.getElementById('profile-name').value.trim();
+    const profileEmail = document.getElementById('profile-email').value.trim();
+    const profileBio = document.getElementById('profile-bio').value.trim();
+    const radios = document.getElementsByName('avatar-color');
+    const avatarColor = Array.from(radios).find(r => r.checked)?.value || '#C1443B';
+
+    if (!profileName || !profileEmail) {
+      window.RekaanToast.show('Nama dan Email wajib diisi.', 'error');
+      return;
+    }
+
+    try {
+      const res = await fetch('/api/profile/update', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          oldUsername: userAktif,
+          username: profileName,
+          email: profileEmail,
+          bio: profileBio,
+          avatarColor: avatarColor
+        })
+      });
+      const data = await res.json();
+      if (data.success) {
+        const oldName = userAktif;
+        window.safeStorage.setItem('userEmail', profileEmail);
+        window.safeStorage.setItem('userBio', profileBio);
+        window.safeStorage.setItem('userAvatarColor', avatarColor);
+        window.safeStorage.setItem('userAktif', profileName);
+
+        window.RekaanToast.show('Profil Anda berhasil diperbarui!', 'success');
+        
+        if (profileName !== oldName) {
+          setTimeout(() => {
+            window.location.reload();
+          }, 1000);
+        } else {
+          document.getElementById('user-profile-name').innerText = profileName;
+          document.getElementById('user-avatar-char').innerText = profileName.charAt(0).toUpperCase();
+          document.getElementById('user-avatar-char').style.backgroundColor = avatarColor;
+          switchTab('ringkasan');
+        }
+      } else {
+        window.RekaanToast.show(data.message || 'Gagal memperbarui profil.', 'error');
+      }
+    } catch(err) {
+      window.RekaanToast.show('Koneksi server gagal.', 'error');
+    }
+  }
+
+  // Render Purchased Table (My Purchases)
+  function renderPurchasedTable() {
+    const tbody = document.getElementById('purchased-tbody');
+    if (!tbody) return;
+    tbody.innerHTML = '';
+
+    let list = [];
+    try {
+      list = JSON.parse(window.safeStorage.getItem('transaksiRekaan')) || [];
+    } catch (e) {
+      console.warn("Failed to load transactions", e);
+    }
+
+    const myPurchases = list.filter(t => t.namaPembeli === userAktif);
+
+    if (myPurchases.length === 0) {
+      tbody.innerHTML = `
+        <tr>
+          <td colspan="6" style="text-align: center; padding: 40px; color: var(--graphite); font-weight: 500;">
+            Belum ada karya yang Anda beli dari kreator lain.
+          </td>
+        </tr>
+      `;
+      return;
+    }
+
+    myPurchases.forEach(tx => {
+      const product = window.RekaanDB.getById(tx.idKarya);
+      const imgUrl = product ? product.img : 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="%23EDE7DC"></svg>';
+      const creatorName = product ? product.author : 'Kreator Lain';
+      const sourceName = (product && product.sourceFileName) ? product.sourceFileName : 'rekaan_aset.zip';
+
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>
+          <a href="detail.html?id=${tx.idKarya}" target="_blank" style="display:flex; align-items:center; gap:12px; text-decoration:none; color:inherit;">
+            <img src="${imgUrl}" style="width:40px; height:40px; object-fit:cover; border-radius:4px; border: 2px solid var(--ink);" alt="">
+            <strong style="text-decoration:underline; text-decoration-color:transparent; transition:all 0.2s;" onmouseover="this.style.textDecorationColor='var(--ink)'" onmouseout="this.style.textDecorationColor='transparent'">${tx.judulKarya}</strong>
+          </a>
+        </td>
+        <td><strong>${creatorName}</strong></td>
+        <td><span class="status-badge" style="background:var(--paper-2); border-color:var(--ink); color:var(--ink); font-size:0.75rem; padding:2px 8px;">${tx.tipeLisensi}</span></td>
+        <td>${tx.tanggal}</td>
+        <td>${formatPrice(tx.pendapatan)}</td>
+        <td>
+          <button onclick="simulasiUnduhanLangsung('${tx.judulKarya}', '${sourceName}')" class="btn-action" style="display:inline-flex; align-items:center; gap:4px;">📥 Unduh Aset</button>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  window.simulasiUnduhanLangsung = function(title, sourceName) {
+    window.RekaanToast.show(`Menghubungkan ke server untuk mengunduh ${title}...`, 'info');
+    setTimeout(() => {
+      window.RekaanToast.show('Unduhan berhasil!', 'success');
+      alert(`Unduhan selesai!\nAnda telah mengunduh berkas sumber: "${sourceName}" untuk karya "${title}".`);
+    }, 1500);
+  };
+
+  // Render Wishlist Table
+  function renderWishlistTable() {
+    const tbody = document.getElementById('wishlist-tbody');
+    if (!tbody) return;
+    tbody.innerHTML = '';
+
+    const list = window.RekaanWishlist.getAll();
+
+    if (list.length === 0) {
+      tbody.innerHTML = `
+        <tr>
+          <td colspan="6" style="text-align: center; padding: 40px; color: var(--graphite); font-weight: 500;">
+            Belum ada karya yang Anda tambahkan ke wishlist.
+          </td>
+        </tr>
+      `;
+      return;
+    }
+
+    list.forEach(productId => {
+      const product = window.RekaanDB.getById(productId);
+      if (!product) return;
+
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>
+          <a href="detail.html?id=${product.id}" target="_blank" style="display:flex; align-items:center; gap:12px; text-decoration:none; color:inherit;">
+            <img src="${product.img}" style="width:40px; height:40px; object-fit:cover; border-radius:4px; border: 2px solid var(--ink);" alt="">
+            <strong style="text-decoration:underline; text-decoration-color:transparent; transition:all 0.2s;" onmouseover="this.style.textDecorationColor='var(--ink)'" onmouseout="this.style.textDecorationColor='transparent'">${product.title}</strong>
+          </a>
+        </td>
+        <td><strong>${product.author}</strong></td>
+        <td><span style="text-transform: capitalize;">${product.category}</span></td>
+        <td>${formatPrice(product.price)}</td>
+        <td>${product.priceCommercial ? formatPrice(product.priceCommercial) : 'Tidak Tersedia'}</td>
+        <td>
+          <div style="display:flex; gap:8px;">
+            <a href="detail.html?id=${product.id}" target="_blank" class="btn-action" style="text-decoration:none; display:inline-flex; align-items:center; gap:4px; font-size:0.8rem; padding: 6px 12px;">👁️ Beli</a>
+            <button onclick="removeFromWishlist('${product.id}')" class="btn-action btn-delete" style="font-size:0.8rem; padding: 6px 12px;">🗑️ Hapus</button>
+          </div>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  window.removeFromWishlist = async function(productId) {
+    await window.RekaanWishlist.toggle(productId);
+    window.RekaanToast.show('Berhasil dihapus dari wishlist.', 'info');
+    renderWishlistTable();
+  };
+
+  // Page Load
+  window.addEventListener('DOMContentLoaded', async () => {
+    await window.RekaanDB.init();
+    window.setViewMode(viewMode);
+    calculateStats();
+    setupDragAndDrop();
+    
+    // Check parameters
+    const urlParams = new URLSearchParams(window.location.search);
+    const editParam = urlParams.get('edit');
+    const tabParam = urlParams.get('tab');
+    
+    if (editParam) {
+      window.editKarya(editParam);
+    } else if (tabParam) {
+      const buttons = document.querySelectorAll('.sidebar-menu button');
+      const targetBtn = Array.from(buttons).find(b => b.getAttribute('onclick') && b.getAttribute('onclick').includes(tabParam));
+      if (targetBtn) {
+        targetBtn.click();
+      }
+    }
+  });
+</script>
+
+</body>
+</html>

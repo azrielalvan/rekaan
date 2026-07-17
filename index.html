@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rekaan — Pasar Ilustrasi & Aset Grafis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  /* CSS Tambahan untuk Fitur Filter & Link */
+  .filter-buttons {
+    margin-bottom: 30px;
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+  }
+  .filter-btn {
+    padding: 8px 20px;
+    border: 1px solid #ddd;
+    border-radius: 50px;
+    background: transparent;
+    cursor: pointer;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+  }
+  .filter-btn:hover {
+    border-color: #111;
+  }
+  .filter-btn.active {
+    background: #111;
+    color: #fff;
+    border-color: #111;
+  }
+  /* Style agar card yang berupa link tidak berubah warna/bergaris bawah */
+  a.work-card {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    transition: transform 0.3s ease;
+  }
+  a.work-card:hover {
+    transform: translateY(-5px);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <div class="logo"><span class="dot"></span><a href="index.html" style="text-decoration: none; color: inherit;">Rekaan</a></div>
+    <div class="nav-links">
+      <a href="#jelajah">Jelajahi</a>
+      <a href="#kategori">Kategori</a>
+      <a href="#cara-kerja">Cara kerja</a>
+      <a href="#kreator">Untuk kreator</a>
+    </div>
+    <div class="nav-auth-container">
+      <a href="login.html" class="btn btn-login">Masuk</a>
+      <a href="login.html?mode=register" class="btn btn-solid btn-register">Mulai jual karya</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div>
+    <span class="eyebrow">Pasar karya visual Indonesia</span>
+    <h1>Setiap karya hebat<br>berawal dari <em>rekaan</em>.</h1>
+    <p class="lede">Rekaan mempertemukan ilustrator dan desainer grafis dengan orang-orang yang membutuhkan karya mereka — dari ikon kecil sampai ilustrasi editorial penuh.</p>
+    <div class="hero-ctas">
+      <a href="#jelajah" class="btn btn-solid">Jelajahi karya</a>
+      <a href="#kreator" class="btn">Jual karyamu</a>
+    </div>
+    <div class="hero-stats">
+      <div><span class="stat-num">12.400+</span><br><span class="stat-label">karya tersedia</span></div>
+      <div><span class="stat-num">3.100+</span><br><span class="stat-label">kreator aktif</span></div>
+      <div><span class="stat-num">4.9/5</span><br><span class="stat-label">rating pembeli</span></div>
+    </div>
+  </div>
+
+  <div class="pinboard" aria-hidden="true">
+    <div class="pin-card pin-1">
+      <div class="tape"></div>
+      <img src="https://images.unsplash.com/photo-1618172193622-ae2d025f4032?w=400&q=80" alt="">
+      <p class="cap">Ilustrasi karakter — Nadia R.</p>
+    </div>
+    <div class="pin-card pin-2">
+      <div class="tape"></div>
+      <img src="https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=400&q=80" alt="">
+      <p class="cap">Pattern tropis — Bima S.</p>
+    </div>
+    <div class="pin-card pin-3">
+      <div class="tape"></div>
+      <img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=400&q=80" alt="">
+      <p class="cap">Poster editorial — Dian K.</p>
+    </div>
+  </div>
+</section>
+
+<section id="kategori">
+  <div class="section-head">
+    <h2>Jelajahi berdasarkan kategori</h2>
+    <p>Dari aset siap pakai sampai karya custom, semua tertata rapi biar gampang ditemukan.</p>
+  </div>
+  <div class="categories">
+    <div class="cat-card">
+      <span class="cat-icon">🖌️</span>
+      <h3>Ilustrasi Karakter</h3>
+      <p>Karakter, maskot, dan avatar dengan gaya beragam untuk brand dan konten.</p>
+    </div>
+    <div class="cat-card">
+      <span class="cat-icon">🧩</span>
+      <h3>Ikon & Set Aset</h3>
+      <p>Kumpulan ikon dan elemen grafis siap pakai untuk produk digital.</p>
+    </div>
+    <div class="cat-card">
+      <span class="cat-icon">🎨</span>
+      <h3>Pattern & Tekstur</h3>
+      <p>Motif berulang untuk kemasan, tekstil, dan latar visual.</p>
+    </div>
+    <div class="cat-card">
+      <span class="cat-icon">📰</span>
+      <h3>Poster & Editorial</h3>
+      <p>Karya visual naratif untuk kampanye, cover, dan konten panjang.</p>
+    </div>
+  </div>
+</section>
+
+<section id="jelajah">
+  <div class="section-head">
+    <h2>Baru ditempel minggu ini</h2>
+    <p>Karya-karya segar dari kreator yang sedang naik daun.</p>
+  </div>
+
+  <div class="search-box-container">
+    <div class="search-input-wrapper">
+      <input type="text" id="gallery-search" class="search-input" placeholder="Cari ilustrasi, ikon, pattern, atau kreator favoritmu...">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+    </div>
+  </div>
+
+  <div class="filter-buttons">
+    <button class="filter-btn active" data-filter="all">Semua Karya</button>
+    <button class="filter-btn" data-filter="ilustrasi">Ilustrasi</button>
+    <button class="filter-btn" data-filter="aset">Aset & Ikon</button>
+    <button class="filter-btn" data-filter="pattern">Pattern</button>
+    <button class="filter-btn" data-filter="poster">Poster</button>
+  </div>
+
+  <div class="gallery">
+    <!-- Karya dirender secara dinamis melalui JavaScript -->
+  </div>
+</section>
+
+<section id="cara-kerja">
+  <div class="section-head">
+    <h2>Cara kerjanya</h2>
+    <p>Tiga langkah dari mencari karya sampai siap dipakai.</p>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <span class="step-label">satu</span>
+      <hr class="step-divider">
+      <h3>Cari karya yang cocok</h3>
+      <p>Telusuri ribuan ilustrasi dan aset grafis berdasarkan gaya, warna, atau kreator favoritmu.</p>
+    </div>
+    <div class="step">
+      <span class="step-label">dua</span>
+      <hr class="step-divider">
+      <h3>Beli lisensi sesuai kebutuhan</h3>
+      <p>Pilih lisensi personal atau komersial. Bayar sekali, unduh file sumber langsung.</p>
+    </div>
+    <div class="step">
+      <span class="step-label">tiga</span>
+      <hr class="step-divider">
+      <h3>Pakai dan beri apresiasi</h3>
+      <p>Gunakan karyanya di proyekmu, dan beri ulasan untuk bantu kreator lain ditemukan.</p>
+    </div>
+  </div>
+</section>
+
+<section id="kreator">
+  <div class="creator-cta">
+    <div>
+      <h2>Karyamu layak dilihat<br>lebih banyak orang.</h2>
+      <p>Buka etalase gratis, atur harga dan lisensimu sendiri, dan terima pembayaran langsung setiap kali karyamu terjual.</p>
+      <a href="login.html?mode=register" class="btn btn-solid">Buka etalase gratis</a>
+    </div>
+    <div class="creator-stats">
+      <div class="creator-stat"><span class="num">85%</span><span class="lab">bagian hasil penjualan untuk kreator</span></div>
+      <div class="creator-stat"><span class="num">2 hari</span><span class="lab">rata-rata waktu pencairan dana</span></div>
+      <div class="creator-stat"><span class="num">0</span><span class="lab">biaya buka etalase</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-head">
+    <h2>Kata mereka yang sudah coba</h2>
+    <p>Cerita dari pembeli dan kreator yang sudah pakai Rekaan.</p>
+  </div>
+  <div class="testimonials">
+    <div class="testi-card">
+      <p class="testi-quote">"Butuh ilustrasi untuk campaign klien dalam waktu mepet, dan Rekaan nyelametin banget. Lisensinya jelas, gak ribet."</p>
+      <div class="testi-who">
+        <div class="testi-avatar">D</div>
+        <div><p class="testi-name">Dewi Anggraini</p><p class="testi-role">Desainer di studio kreatif</p></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <p class="testi-quote">"Sejak buka etalase di Rekaan, karya saya lebih sering ditemukan. Pencairan dananya juga cepat, gak nunggu lama."</p>
+      <div class="testi-who">
+        <div class="testi-avatar">R</div>
+        <div><p class="testi-name">Rangga Adi</p><p class="testi-role">Ilustrator lepas</p></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <p class="testi-quote">"Koleksi patternnya banyak banget dan kualitasnya konsisten bagus. Jadi andalan tiap kali bikin kemasan produk."</p>
+      <div class="testi-who">
+        <div class="testi-avatar">F</div>
+        <div><p class="testi-name">Farhan Ilyas</p><p class="testi-role">Pemilik brand lokal</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">Rekaan</div>
+      <p class="desc">Pasar ilustrasi dan aset grafis untuk kreator dan pencari karya di Indonesia.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Jelajahi</h4>
+      <a href="#">Ilustrasi</a>
+      <a href="#">Ikon & Aset</a>
+      <a href="#">Pattern</a>
+      <a href="#">Poster</a>
+    </div>
+    <div class="footer-col">
+      <h4>Kreator</h4>
+      <a href="#">Buka etalase</a>
+      <a href="#">Panduan lisensi</a>
+      <a href="#">Biaya & pencairan</a>
+    </div>
+    <div class="footer-col">
+      <h4>Bantuan</h4>
+      <a href="#">Pusat bantuan</a>
+      <a href="#">Hubungi kami</a>
+      <a href="#">Syarat & ketentuan</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Rekaan. Dibuat untuk para pembuat karya.</span>
+    <span>Jakarta, Indonesia</span>
+  </div>
+</footer>
+
+<script src="js/main.js?v=2"></script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', async () => {
+    await window.RekaanDB.init();
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const searchInput = document.getElementById('gallery-search');
+    const gallery = document.querySelector('.gallery');
+
+    let currentFilter = 'all';
+    let currentQuery = '';
+
+    function formatPrice(price) {
+      if (typeof price === 'string') return price;
+      // Format simple local rupiah format: e.g. Rp85.000 or Rp85rb to fit the design
+      if (price >= 1000) {
+        return 'Rp' + (price / 1000) + 'rb';
+      }
+      return 'Rp' + price;
+    }
+
+    window.toggleWish = async function(event, productId) {
+      if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+      const added = await window.RekaanWishlist.toggle(productId);
+      const btn = event.currentTarget;
+      btn.innerHTML = added ? '❤️' : '🤍';
+      if (added) {
+        window.RekaanToast.show('Berhasil ditambahkan ke wishlist!', 'success');
+      } else {
+        window.RekaanToast.show('Dihapus dari wishlist.', 'info');
+      }
+    };
+
+    function renderGallery() {
+      const data = window.RekaanDB.getAll();
+      
+      let filteredData = data;
+      if (currentFilter !== 'all') {
+        filteredData = filteredData.filter(item => item.category === currentFilter);
+      }
+
+      if (currentQuery.trim() !== '') {
+        const q = currentQuery.toLowerCase();
+        filteredData = filteredData.filter(item => 
+          item.title.toLowerCase().includes(q) || 
+          item.author.toLowerCase().includes(q) || 
+          (item.desc && item.desc.toLowerCase().includes(q)) ||
+          (item.tags && item.tags.toLowerCase().includes(q))
+        );
+      }
+
+      gallery.innerHTML = '';
+
+      if (filteredData.length === 0) {
+        gallery.innerHTML = `
+          <div style="grid-column: 1 / -1; text-align: center; padding: 60px 20px; background: var(--card-bg); border: 2px dashed var(--line); border-radius: var(--radius); transform: rotate(-0.5deg); box-shadow: var(--shadow-card);">
+            <span style="font-size: 3rem; display: block; margin-bottom: 12px;">🎨</span>
+            <h3 style="font-size: 1.3rem; margin-bottom: 6px; font-weight:700;">Belum Ada Karya</h3>
+            <p style="color: var(--graphite); font-size: 0.95rem;">Tidak ada karya yang cocok dengan pencarian atau filter saat ini.</p>
+          </div>
+        `;
+        return;
+      }
+
+      filteredData.forEach((item, index) => {
+        const card = document.createElement('a');
+        card.href = `detail.html?id=${item.id}`;
+        card.className = 'work-card';
+        card.setAttribute('data-category', item.category);
+
+        const rotations = [-1.4, 1.6, -0.8, 1.2, -1.1, 1.5];
+        const rot = rotations[index % rotations.length];
+        card.style.transform = `rotate(${rot}deg)`;
+        
+        const isWish = window.RekaanWishlist.has(item.id);
+        const heartIcon = isWish ? '❤️' : '🤍';
+        
+        card.innerHTML = `
+          <div class="work-thumb" style="position: relative;">
+            <img src="${item.img}" alt="${item.title}" loading="lazy">
+            <button class="wishlist-btn" onclick="toggleWish(event, '${item.id}')" style="position: absolute; top: 12px; right: 12px; z-index: 10; background: var(--paper-1); border: 2.5px solid var(--ink); border-radius: 50%; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; cursor: pointer; box-shadow: 2px 2px 0 var(--ink); transition: all 0.1s ease;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+              ${heartIcon}
+            </button>
+          </div>
+          <div class="work-meta">
+            <div>
+              <p class="work-title">${item.title}</p>
+              <p class="work-author">oleh ${item.author}</p>
+            </div>
+            <span class="work-price">${formatPrice(item.price)}</span>
+          </div>
+        `;
+
+        card.addEventListener('mouseenter', () => {
+          card.style.transform = 'rotate(0deg) translateY(-6px) scale(1.02)';
+          card.style.zIndex = '5';
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = `rotate(${rot}deg)`;
+          card.style.zIndex = 'auto';
+        });
+
+        gallery.appendChild(card);
+      });
+    }
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.getAttribute('data-filter');
+        renderGallery();
+      });
+    });
+
+    let searchTimeout;
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        clearTimeout(searchTimeout);
+        searchTimeout = setTimeout(() => {
+          currentQuery = e.target.value;
+          renderGallery();
+        }, 150);
+      });
+    }
+
+    renderGallery();
+  });
+</script>
+</body>
+</html>

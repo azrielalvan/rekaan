@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+
+# Database JSON (runtime file, tidak di-commit)
+db.json
+
+# Uploaded files (file fisik kreator)
+uploads/*
+!uploads/.gitkeep
+
+# Environment & secrets
+.env
+.env.local
+.env.production
+
+# PM2 logs & runtime
+.pm2/
+logs/
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Build artifacts
+dist/

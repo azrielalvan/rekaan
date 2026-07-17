@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masuk ke Rekaan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background-image: linear-gradient(rgba(35,31,27,0.25), rgba(35,31,27,0.35)), url('assets/images/login_bg.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      color: var(--ink);
+      padding: 20px;
+    }
+
+    .auth-container {
+      background: rgba(251, 248, 241, 0.82);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      width: 100%;
+      max-width: 420px;
+      padding: 44px 40px;
+      border-radius: var(--radius);
+      box-shadow: 8px 8px 0px var(--ink);
+      border: 2.5px solid var(--ink);
+      text-align: center;
+      position: relative;
+      animation: fadeIn 0.4s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { transform: translateY(12px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .logo {
+      font-family: 'Caveat', cursive;
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      text-decoration: none;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .logo .dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      background: var(--pencil-red);
+      border-radius: 50%;
+    }
+
+    .auth-subtitle {
+      font-family: 'Caveat', cursive;
+      font-size: 1.5rem;
+      color: var(--ink-soft);
+      margin-bottom: 32px;
+    }
+
+    .form-group {
+      margin-bottom: 22px;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--ink-soft);
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 14px 16px;
+      border: 2px solid var(--line);
+      border-radius: var(--radius);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1rem;
+      background: rgba(237, 231, 220, 0.65);
+      color: var(--ink);
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--ink);
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0px var(--ink);
+    }
+
+    .forgot-password {
+      display: block;
+      text-align: right;
+      font-size: 0.85rem;
+      color: var(--graphite);
+      text-decoration: none;
+      margin-top: 8px;
+      font-weight: 500;
+    }
+
+    .forgot-password:hover {
+      color: var(--pencil-red);
+      text-decoration: underline;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 14px;
+      background: var(--ink);
+      color: var(--paper);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: background-color 0.2s, color 0.2s, transform 0.15s, box-shadow 0.15s;
+      box-shadow: 3px 3px 0px rgba(35,31,27,0.15);
+    }
+
+    .btn-submit:hover {
+      background: var(--pencil-red);
+      border-color: var(--pencil-red);
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0px var(--ink);
+    }
+
+    .btn-submit:disabled {
+      background: var(--graphite);
+      border-color: var(--graphite);
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .divider {
+      margin: 24px 0;
+      display: flex;
+      align-items: center;
+      text-align: center;
+      color: var(--graphite);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      border-bottom: 2px solid var(--line);
+    }
+
+    .divider:not(:empty)::before { margin-right: .5em; }
+    .divider:not(:empty)::after { margin-left: .5em; }
+
+    .btn-google {
+      width: 100%;
+      padding: 12px;
+      background: var(--card-bg);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: background-color 0.15s, transform 0.15s, box-shadow 0.15s;
+      box-shadow: 2px 2px 0px var(--ink);
+    }
+
+    .btn-google:hover {
+      background: var(--paper-2);
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0px var(--ink);
+    }
+
+    .auth-footer {
+      margin-top: 32px;
+      font-size: 0.95rem;
+      color: var(--ink-soft);
+    }
+
+    .auth-footer a {
+      color: var(--pencil-red);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .auth-footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="auth-container">
+    <a href="index.html" class="logo"><span class="dot"></span>Rekaan</a>
+    <p class="auth-subtitle" id="auth-subtitle">Selamat datang kembali!</p>
+
+    <form id="form-auth" onsubmit="prosesMasuk(event)">
+      
+      <div class="form-group" id="name-group" style="display: none;">
+        <label for="name">Nama Lengkap</label>
+        <input type="text" id="name" placeholder="Nama lengkap kamu">
+      </div>
+
+      <div class="form-group">
+        <label for="email">Alamat Email</label>
+        <input type="email" id="email" placeholder="nama@email.com" required>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Kata Sandi</label>
+        <input type="password" id="password" placeholder="••••••••" required>
+        <a href="#" class="forgot-password" id="forgot-pass-link">Lupa kata sandi?</a>
+      </div>
+
+      <button type="submit" class="btn-submit" id="btn-submit">Masuk</button>
+    </form>
+
+    <div class="divider">atau</div>
+
+    <button class="btn-google" type="button" onclick="loginGoogle()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+        <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+        <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+        <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+      </svg>
+      Lanjutkan dengan Google
+    </button>
+
+    <div class="auth-footer" id="auth-footer-text">
+      Belum punya akun? <a href="#" onclick="toggleAuth(event, 'register')">Daftar sekarang</a>
+    </div>
+  </div>
+
+  <script src="js/main.js?v=2"></script>
+  <script>
+    let currentMode = 'login';
+
+    function toggleAuth(event, mode) {
+      if (event) event.preventDefault();
+      
+      const nameGroup = document.getElementById('name-group');
+      const nameInput = document.getElementById('name');
+      const subtitle = document.getElementById('auth-subtitle');
+      const btnSubmit = document.getElementById('btn-submit');
+      const forgotPass = document.getElementById('forgot-pass-link');
+      const footerText = document.getElementById('auth-footer-text');
+
+      if (mode === 'register') {
+        currentMode = 'register';
+        nameGroup.style.display = 'block';
+        nameInput.setAttribute('required', 'true');
+        subtitle.innerText = 'Yuk, buka etalase gratis karyamu!';
+        btnSubmit.innerText = 'Daftar & Buka Etalase';
+        forgotPass.style.display = 'none';
+        footerText.innerHTML = 'Sudah punya akun? <a href="#" onclick="toggleAuth(event, \'login\')">Masuk di sini</a>';
+      } else {
+        currentMode = 'login';
+        nameGroup.style.display = 'none';
+        nameInput.removeAttribute('required');
+        subtitle.innerText = 'Selamat datang kembali!';
+        btnSubmit.innerText = 'Masuk';
+        forgotPass.style.display = 'block';
+        footerText.innerHTML = 'Belum punya akun? <a href="#" onclick="toggleAuth(event, \'register\')">Daftar sekarang</a>';
+      }
+    }
+
+    function prosesMasuk(event) {
+      event.preventDefault();
+      
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const submitBtn = document.getElementById('btn-submit');
+      
+      if (!email || !password) {
+        window.RekaanToast.show('Harap isi semua kolom.', 'error');
+        return;
+      }
+      
+      let username = '';
+      if (currentMode === 'register') {
+        username = document.getElementById('name').value.trim();
+        if (!username) {
+          window.RekaanToast.show('Nama lengkap wajib diisi.', 'error');
+          return;
+        }
+      }
+      
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = `<span class="spinner"></span> Memproses...`;
+      
+      const endpoint = currentMode === 'register' ? '/api/register' : '/api/login';
+      const payload = { email, password };
+      if (currentMode === 'register') {
+        payload.username = username;
+      }
+
+      fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.success) {
+          window.RekaanAuth.login(data.user.username);
+          window.safeStorage.setItem('userAvatarColor', data.user.avatarColor || '#C1443B');
+          window.safeStorage.setItem('userBio', data.user.bio || '');
+          window.safeStorage.setItem('userEmail', data.user.email || '');
+
+          window.RekaanToast.show(
+            currentMode === 'register' ? 'Pendaftaran berhasil! Selamat datang.' : 'Berhasil masuk! Selamat datang kembali.', 
+            'success'
+          );
+          setTimeout(() => {
+            window.location.href = 'dashboard.html';
+          }, 1200);
+        } else {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = currentMode === 'register' ? 'Daftar & Buka Etalase' : 'Masuk';
+          window.RekaanToast.show(data.message || 'Terjadi kesalahan.', 'error');
+        }
+      })
+      .catch(err => {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = currentMode === 'register' ? 'Daftar & Buka Etalase' : 'Masuk';
+        window.RekaanToast.show('Koneksi server gagal.', 'error');
+      });
+    }
+
+    function loginGoogle() {
+      window.RekaanToast.show('Simulasi masuk menggunakan akun Google...', 'info');
+      setTimeout(() => {
+        window.RekaanAuth.login('Soleh Google');
+        window.safeStorage.setItem('userAvatarColor', '#34A853');
+        window.safeStorage.setItem('userBio', 'Kreator login via Google');
+        window.safeStorage.setItem('userEmail', 'soleh@google.com');
+        window.RekaanToast.show('Berhasil masuk via Google!', 'success');
+        setTimeout(() => {
+          window.location.href = 'dashboard.html';
+        }, 1000);
+      }, 1200);
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      await window.RekaanDB.init();
+      if (window.RekaanAuth.getUser()) {
+        window.location.href = 'dashboard.html';
+        return;
+      }
+      
+      const urlParams = new URLSearchParams(window.location.search);
+      if (urlParams.get('mode') === 'register') {
+        toggleAuth(null, 'register');
+      }
+    });
+  </script>
+</body>
+</html>
