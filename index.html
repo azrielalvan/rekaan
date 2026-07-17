@@ -285,13 +285,16 @@
     }
 
     window.toggleWish = async function(event, productId) {
+      let btn = null;
       if (event) {
         event.preventDefault();
         event.stopPropagation();
+        btn = event.currentTarget;
       }
       const added = await window.RekaanWishlist.toggle(productId);
-      const btn = event.currentTarget;
-      btn.innerHTML = added ? '❤️' : '🤍';
+      if (btn) {
+        btn.innerHTML = added ? '❤️' : '🤍';
+      }
       if (added) {
         window.RekaanToast.show('Berhasil ditambahkan ke wishlist!', 'success');
       } else {
