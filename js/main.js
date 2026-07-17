@@ -184,7 +184,7 @@ window.RekaanDB = {
       // Fallback: Populate with static products if the backend is not running
       window.RekaanCache.products = STATIC_PRODUCTS;
       window.RekaanCache.transactions = [];
-      window.RekaanCache.wishlist = [];
+      window.RekaanCache.wishlist = JSON.parse(window.safeStorage.getItem('wishlist_guest')) || [];
     }
   },
 

@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <style>
-  /* CSS Tambahan untuk Fitur Filter & Link */
+
   .filter-buttons {
     margin-bottom: 30px;
     display: flex;
@@ -285,13 +285,16 @@
     }
 
     window.toggleWish = async function(event, productId) {
+      let btn = null;
       if (event) {
         event.preventDefault();
         event.stopPropagation();
+        btn = event.currentTarget;
       }
       const added = await window.RekaanWishlist.toggle(productId);
-      const btn = event.currentTarget;
-      btn.innerHTML = added ? '❤️' : '🤍';
+      if (btn) {
+        btn.innerHTML = added ? '❤️' : '🤍';
+      }
       if (added) {
         window.RekaanToast.show('Berhasil ditambahkan ke wishlist!', 'success');
       } else {
